@@ -1,528 +1,1481 @@
-<!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>五福國小2027寒假課照錄取名單查詢網站</title>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五福國小 2027 寒假課照錄取名單查詢</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Sans TC & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-      *{box-sizing:border-box}
-      :root{
-        --bg:#eef7ff;
-        --bg-dot:#d6ecff;
-        --surface:#ffffff;
-        --surface-soft:#fff7e6;
-        --ink:#2b2340;
-        --muted:#6f6890;
-        --line:#e6e0ff;
-        --shadow:0 12px 30px rgba(67,56,202,.12);
-        --shadow-sm:0 6px 18px rgba(67,56,202,.10);
-        --radius:28px;
-        --radius-sm:20px;
-      }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#1c1930;
-          --bg-dot:#2a2547;
-          --surface:#2b2748;
-          --surface-soft:#332f57;
-          --ink:#fff7ed;
-          --muted:#c9c2e8;
-          --line:#443e6b;
-          --shadow:0 12px 30px rgba(0,0,0,.35);
-          --shadow-sm:0 6px 18px rgba(0,0,0,.28);
+        html {
+            font-size: 18px; /* 調大基準字級 (預設16px -> 18px)，整體比例等比放大更易閱讀 */
+            overflow-x: hidden;
         }
-      }
-      html{scroll-behavior:smooth}
-      body{
-        margin:0;
-        font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
-        background-color:var(--bg);
-        background-image:radial-gradient(var(--bg-dot) 1.6px, transparent 1.6px);
-        background-size:22px 22px;
-        color:var(--ink);
-        line-height:1.6;
-        padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
-        -webkit-tap-highlight-color:transparent;
-      }
-      button{font-family:inherit}
-      /* ===== HERO - 活潑彩虹 ===== */
-      .hero{
-        position:relative;
-        overflow:hidden;
-        color:#fff;
-        background:linear-gradient(118deg,#ff5d8f 0%,#ff8a3d 32%,#ffb703 58%,#00c9a7 82%,#4361ee 115%);
-      }
-      .hero::before{
-        content:"";position:absolute;inset:auto -20px -34px -20px;height:68px;
-        background:var(--bg);
-        border-radius:50% 50% 0 0 / 100% 100% 0 0;
-        opacity:1;
-      }
-      /* decorative bubbles */
-      .bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.35);pointer-events:none}
-      .b1{width:92px;height:92px;right:6%;top:18px}
-      .b2{width:44px;height:44px;right:22%;top:86px;background:rgba(255,255,255,.45)}
-      .b3{width:58px;height:58px;left:4%;bottom:56px}
-      .b4{width:26px;height:26px;left:42%;top:16px;background:#fff;opacity:.65}
-      .star{position:absolute;color:#fff;opacity:.9;pointer-events:none;line-height:1}
-      .hero-inner{max-width:1080px;margin:0 auto;padding:26px 20px 58px;position:relative;z-index:2}
-      .school-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-      .sun-badge{
-        width:56px;height:56px;border-radius:50%;background:#fff;color:#ff8a3d;
-        display:grid;place-items:center;flex:none;
-        box-shadow:0 8px 0 rgba(0,0,0,.08), 0 12px 22px rgba(0,0,0,.16);
-        border:3px solid #ffe29a;
-      }
-      .school-pill{
-        background:rgba(255,255,255,.96);color:#2b2340;border-radius:999px;padding:7px 14px 7px 10px;
-        display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(0,0,0,.12);
-      }
-      .school-pill .mini-dot{width:28px;height:28px;border-radius:50%;background:#ff5d8f;color:#fff;display:grid;place-items:center;font-weight:900;font-size:.82rem;flex:none}
-      .school-name{font-weight:900;letter-spacing:.04em;font-size:.95rem;line-height:1.2}
-      .school-name small{display:block;font-family:"Baloo 2",sans-serif;font-size:.68rem;letter-spacing:.14em;color:#7a7396;font-weight:700}
-      .hero h1{
-        margin:18px 0 8px;
-        font-size:clamp(2rem,7.2vw,3.4rem);
-        line-height:1.08;font-weight:900;letter-spacing:.01em;
-        text-shadow:0 3px 0 rgba(0,0,0,.08);
-      }
-      .hero h1 .highlight{
-        display:inline-block;background:#fff;color:#e94f7a;padding:2px 14px 4px;border-radius:999px;
-        transform:rotate(-1.2deg);box-shadow:0 6px 0 rgba(0,0,0,.10);margin-top:6px;
-      }
-      .hero p.lead{margin:10px 0 0;font-size:1.02rem;font-weight:600;opacity:.98;max-width:34em;line-height:1.7}
-      .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;max-width:560px}
-      .hero-stat{
-        background:#fff;color:var(--ink);border-radius:20px;padding:12px 10px 10px;text-align:center;
-        box-shadow:0 7px 0 rgba(0,0,0,.10);border:2px solid rgba(255,255,255,.9);
-      }
-      .hero-stat b{display:block;font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:1.9rem;line-height:1;font-weight:800}
-      .hero-stat:nth-child(1) b{color:#ff5d8f}
-      .hero-stat:nth-child(2) b{color:#ff8a3d}
-      .hero-stat:nth-child(3) b{color:#00a98f}
-      .hero-stat span{display:block;font-size:.82rem;font-weight:800;color:var(--muted);margin-top:4px;letter-spacing:.02em}
-
-      /* ===== STICKY NAV ===== */
-      .nav-wrap{
-        position:sticky;top:0;z-index:30;
-        background:color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-        border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent);
-      }
-      .nav-inner{max-width:1080px;margin:0 auto;padding:12px 16px 14px}
-      .nav-label{font-size:.86rem;font-weight:900;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:8px}
-      .nav-label::before{content:"";width:22px;height:8px;border-radius:99px;background:linear-gradient(90deg,#ff5d8f,#ffb703,#00c9a7);display:inline-block}
-      nav.main-nav{display:flex;flex-wrap:wrap;gap:9px}
-      .nav-btn{
-        border:2.5px solid var(--line);background:var(--surface);color:var(--ink);
-        font-weight:900;font-size:1rem;line-height:1;
-        padding:0 16px;border-radius:999px;cursor:pointer;min-height:52px;
-        display:inline-flex;align-items:center;justify-content:center;gap:8px;
-        box-shadow:0 4px 0 var(--line);
-        transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
-        flex:0 1 auto;
-      }
-      .nav-btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
-      .nav-btn .cnt{
-        font-size:.78rem;font-weight:900;background:var(--surface-soft);border:1.5px solid var(--line);
-        border-radius:999px;padding:3px 8px;color:var(--muted);line-height:1;
-      }
-      .nav-btn.active{color:#fff;border-color:transparent;box-shadow:0 5px 0 rgba(0,0,0,.16)}
-      .nav-btn.active .cnt{background:rgba(255,255,255,.28);border-color:transparent;color:#fff}
-      .nav-btn[data-view="home"].active{background:#2b2340}
-      .nav-btn[data-cls="一甲"].active{background:#ff5d8f}
-      .nav-btn[data-cls="二甲"].active{background:#ff8a3d}
-      .nav-btn[data-cls="三甲"].active{background:#00bfa6}
-      .nav-btn[data-cls="四甲"].active{background:#4361ee}
-      .nav-btn[data-cls="五甲"].active{background:#9d4edd}
-      .nav-btn[data-cls="六甲"].active{background:#ff6b35}
-
-      /* ===== MAIN ===== */
-      main{max-width:1080px;margin:0 auto;padding:22px 16px 52px}
-      .view{display:none}
-      .view.show{display:block;animation:popIn .28s ease both}
-      @keyframes popIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-      @media (prefers-reduced-motion: reduce){.view.show{animation:none} *{scroll-behavior:auto!important}}
-      h2.section-title{font-size:clamp(1.4rem,4.5vw,1.7rem);font-weight:900;margin:4px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.3}
-      h2.section-title .title-emoji{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;font-size:1.1rem}
-      .section-sub{color:var(--muted);margin:0 0 18px;font-size:.97rem;font-weight:600;line-height:1.7}
-
-      /* ===== SUMMARY CARDS ===== */
-      .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-      .sum-card{
-        position:relative;background:var(--surface);border:2.5px solid var(--line);border-radius:var(--radius);
-        padding:0;cursor:pointer;text-align:left;font:inherit;color:var(--ink);
-        box-shadow:var(--shadow-sm);width:100%;overflow:hidden;
-        transition:transform .15s ease, box-shadow .15s ease;
-      }
-      .sum-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-      .sum-card:active{transform:translateY(0) scale(.99)}
-      .sum-card .top-bar{height:10px;width:100%}
-      .sum-card .card-body{padding:16px 18px 18px}
-      .sum-card .cls-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-      .sum-card .cls-name{font-weight:900;font-size:1.28rem;display:flex;align-items:center;gap:10px}
-      .cls-bubble{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.05rem;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
-      .sum-card .arrow{width:34px;height:34px;border-radius:50%;background:var(--surface-soft);border:1.5px solid var(--line);display:grid;place-items:center;font-weight:900;color:var(--muted);flex:none}
-      .sum-card .big{display:flex;align-items:baseline;gap:6px;margin-top:12px}
-      .sum-card .big .num{font-family:"Baloo 2",sans-serif;font-size:2.7rem;font-weight:800;line-height:1}
-      .sum-card .big small{font-size:.95rem;font-weight:800;color:var(--muted)}
-      .bar{display:block;height:10px;border-radius:99px;background:#f1efff;margin-top:12px;overflow:hidden}
-      @media (prefers-color-scheme: dark){.bar{background:#3d3866}}
-      .bar i{display:block;height:100%;border-radius:99px}
-      .sum-card .go{display:block;margin-top:12px;font-size:.88rem;font-weight:900}
-      .total-banner{
-        margin-top:18px;background:#2b2340;color:#fff;border-radius:22px;
-        padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;
-        box-shadow:0 8px 0 rgba(43,35,64,.18);
-      }
-      @media (prefers-color-scheme: dark){.total-banner{background:#fff;color:#2b2340;box-shadow:0 8px 0 rgba(0,0,0,.25)}}
-      .total-banner .left{display:flex;align-items:center;gap:12px;font-weight:800}
-      .total-banner .trophy{width:42px;height:42px;border-radius:50%;background:#ffb703;display:grid;place-items:center;flex:none}
-      .total-banner b{font-size:1.45rem}
-      .total-banner .days-pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-weight:800;font-size:.92rem}
-      @media (prefers-color-scheme: dark){.total-banner .days-pill{background:#eef7ff;border-color:#e6e0ff;color:#2b2340}}
-
-      /* ===== ROSTER ===== */
-      .back-link{
-        display:inline-flex;align-items:center;gap:8px;font-weight:900;color:var(--ink);
-        background:var(--surface);border:2px solid var(--line);font-size:.95rem;cursor:pointer;
-        padding:10px 16px;min-height:48px;border-radius:999px;box-shadow:0 4px 0 var(--line);margin-bottom:14px;
-      }
-      .back-link:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
-      .class-hero{
-        border-radius:24px;padding:16px 18px;color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
-        box-shadow:0 8px 0 rgba(0,0,0,.10);margin-bottom:16px;
-      }
-      .class-hero .ch-left{display:flex;align-items:center;gap:12px}
-      .class-hero .ch-bubble{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:900;font-size:1.2rem;flex:none}
-      .class-hero h2{margin:0;font-size:1.5rem;line-height:1.2}
-      .class-hero p{margin:2px 0 0;opacity:.92;font-size:.9rem;font-weight:700}
-      .class-hero .ch-stats{display:flex;gap:8px;flex-wrap:wrap}
-      .count-pill{background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;font-weight:900;font-size:.9rem;color:#fff;white-space:nowrap}
-      /* Desktop / Tablet table */
-      .roster-wrap{background:var(--surface);border:2.5px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm)}
-      table.roster{width:100%;border-collapse:collapse}
-      table.roster th{text-align:left;font-size:.84rem;letter-spacing:.06em;padding:14px 18px;color:#fff;font-weight:900}
-      table.roster td{padding:13px 18px;border-top:1.5px solid var(--line);vertical-align:middle}
-      table.roster tbody tr:nth-child(even) td{background:color-mix(in srgb, var(--surface-soft) 65%, var(--surface))}
-      .seat{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:900;font-size:1.05rem;color:#fff;padding:0;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14);flex:none}
-      .stu-name{font-weight:900;font-size:1.08rem}
-      .days-pill2{display:inline-flex;align-items:center;gap:4px;background:var(--surface-soft);border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:900;white-space:nowrap}
-      .days-pill2 small{color:var(--muted);font-weight:800;font-size:.82rem}
-      .note{display:inline-flex;align-items:flex-start;gap:6px;font-weight:800;font-size:.92rem;line-height:1.5}
-      .note.has-note{color:#d63a5f;background:#fff0f3;border:1.5px solid #ffd6de;padding:6px 10px;border-radius:12px}
-      @media (prefers-color-scheme: dark){.note.has-note{color:#ffb3c1;background:#4a2433;border-color:#6b3448}}
-      .note.empty{color:var(--muted);font-weight:600}
-      .empty-box{border:2.5px dashed var(--line);border-radius:var(--radius);padding:32px 18px;text-align:center;color:var(--muted);font-weight:800;background:var(--surface)}
-
-      footer{max-width:1080px;margin:0 auto;padding:6px 18px 36px;color:var(--muted);font-size:.88rem;text-align:center;font-weight:700}
-
-      /* ===== TABLET ===== */
-      @media (min-width:641px) and (max-width:1024px){
-        .hero-inner{padding:28px 24px 62px}
-        main{padding:24px 24px 56px}
-        .nav-inner{padding-left:24px;padding-right:24px}
-        .summary-grid{grid-template-columns:repeat(3,1fr);gap:14px}
-        .sum-card .big .num{font-size:2.4rem}
-        table.roster th, table.roster td{padding-left:16px;padding-right:16px}
-        .nav-btn{flex:1 1 18%;min-height:54px}
-      }
-      /* ===== MOBILE ===== */
-      @media (max-width:640px){
-        .hero-inner{padding:20px 16px 52px}
-        .hero h1{font-size:2.05rem}
-        .hero-stats{gap:9px;max-width:none}
-        .hero-stat{padding:10px 6px 9px;border-radius:16px}
-        .hero-stat b{font-size:1.55rem}
-        .hero-stat span{font-size:.76rem}
-        .b1{width:64px;height:64px;right:-8px}
-        .b2{display:none}
-        .nav-inner{padding:10px 12px 12px}
-        nav.main-nav{gap:8px}
-        .nav-btn{flex:1 1 calc(33.333% - 6px);min-height:54px;padding:0 8px;font-size:.96rem}
-        .nav-btn[data-view="home"]{flex-basis:100%}
-        .nav-btn .cnt{padding:2px 6px;font-size:.72rem}
-        main{padding:18px 12px 44px}
-        .summary-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-        .sum-card{border-radius:22px}
-        .sum-card .card-body{padding:13px 14px 15px}
-        .cls-bubble{width:40px;height:40px;font-size:.95rem}
-        .sum-card .cls-name{font-size:1.12rem}
-        .sum-card .big .num{font-size:2.2rem}
-        .sum-card .arrow{display:none}
-        .total-banner{flex-direction:column;align-items:flex-start}
-        /* Roster becomes cards */
-        .roster-wrap{background:transparent;border:none;box-shadow:none;overflow:visible;border-radius:0}
-        table.roster, table.roster tbody, table.roster tr, table.roster td{display:block;width:100%}
-        table.roster thead{display:none}
-        table.roster tr{
-          background:var(--surface);border:2.5px solid var(--line);border-radius:20px;
-          margin-bottom:11px;padding:14px 14px 13px;box-shadow:var(--shadow-sm);
-          display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;
+        @media (max-width: 640px) {
+            html {
+                font-size: 16.5px; /* 手機版兼顧大字體與單行顯示完整性 */
+            }
         }
-        table.roster td{border:none!important;padding:0;background:transparent!important;width:auto}
-        table.roster td.c-seat{flex:none}
-        table.roster td.c-name{flex:1 1 auto;min-width:90px}
-        table.roster td.c-days{margin-left:auto}
-        table.roster td.c-note{flex:1 1 100%}
-        table.roster td.c-note .note.empty{display:none}
-        .seat{width:46px;height:46px;font-size:1.08rem}
-        .stu-name{font-size:1.14rem}
-        .class-hero{padding:14px 14px;border-radius:20px}
-        .class-hero h2{font-size:1.32rem}
-        .class-hero .ch-stats{width:100%}
-        .count-pill{flex:1;text-align:center}
-      }
-      @media (max-width:360px){
-        .summary-grid{grid-template-columns:1fr 1fr;gap:10px}
-        .nav-btn{font-size:.9rem}
-      }
+        body {
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+            background-color: #fffbf5;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* 隱藏手機橫向導覽捲軸但保留滑動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 自訂捲軸樣式 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fef3c7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fdba74;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fb923c;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
-  </head>
-  <body>
-    <header class="hero">
-      <span class="bubble b1" aria-hidden="true"></span>
-      <span class="bubble b2" aria-hidden="true"></span>
-      <span class="bubble b3" aria-hidden="true"></span>
-      <span class="bubble b4" aria-hidden="true"></span>
-      <span class="star" style="right:14%;top:22px;font-size:22px" aria-hidden="true">✦</span>
-      <span class="star" style="left:10%;top:110px;font-size:16px" aria-hidden="true">✦</span>
-      <div class="hero-inner">
-        <div class="school-row">
-          <div class="sun-badge" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
-          </div>
-          <div class="school-pill">
-            <span class="mini-dot" aria-hidden="true">福</span>
-            <span class="school-name">五福國小<small>WU-FU ELEMENTARY SCHOOL</small></span>
-          </div>
+</head>
+<body class="text-stone-800 min-h-screen flex flex-col">
+
+    <!-- 頂部導覽列 -->
+    <header class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-400 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 sm:gap-4">
+                <!-- 標題與校徽圖示 -->
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" onclick="switchTab('home')">
+                        <div class="bg-white/25 p-2 sm:p-2.5 rounded-2xl backdrop-blur-sm shadow-inner shrink-0">
+                            <i class="fa-solid fa-sun text-xl sm:text-2xl text-yellow-100"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h1 class="text-lg sm:text-2xl md:text-3xl font-bold tracking-wide drop-shadow-sm truncate">五福國小 2027 寒假課照</h1>
+                            <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                                <p class="text-amber-50 text-xs sm:text-base">錄取名單查詢系統</p>
+                                <span id="cloud-sync-badge" class="text-[11px] sm:text-xs bg-white/20 text-white px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-cloud text-[10px]"></i> 連線中...
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 導覽選單 (手機版支援流暢橫向滑動或自動換行不擁擠) -->
+                <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 -mx-1 px-1" id="nav-menu">
+                    <!-- 動態生成導覽按鈕 -->
+                </nav>
+            </div>
         </div>
-        <h1>2027 寒假課後照顧班<br><span class="highlight">錄取名單查詢</span></h1>
-        <p class="lead">請點選下方班級，即可查看該班已報名且錄取的學生名單。</p>
-        <div class="hero-stats">
-          <div class="hero-stat"><b id="statTotal">53</b><span>位錄取學生</span></div>
-          <div class="hero-stat"><b>6</b><span>個班級</span></div>
-          <div class="hero-stat"><b id="statPartial">4</b><span>位部分天數</span></div>
-        </div>
-      </div>
     </header>
 
-    <div class="nav-wrap">
-      <div class="nav-inner">
-        <p class="nav-label">選擇班級查詢名單</p>
-        <nav class="main-nav" id="mainNav" aria-label="班級選單"></nav>
-      </div>
-    </div>
+    <!-- 主要內容區塊 -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-8">
+        
+        <!-- 頁面 1：首頁總覽 (各班總人數表) -->
+        <section id="view-home" class="fade-in space-y-5 sm:space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border border-orange-100 p-4 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-orange-100 pb-4 sm:pb-5 mb-5 sm:mb-6">
+                    <div>
+                        <h2 class="text-lg sm:text-2xl font-bold text-stone-800 flex items-center gap-2">
+                            <i class="fa-solid fa-face-smile-beam text-orange-500"></i>
+                            已報名且錄取各班總人數表
+                        </h2>
+                        <p class="text-stone-500 text-xs sm:text-sm mt-1">點擊下方班級卡片或上方選單，即可查看該班詳細錄取名單</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-orange-200 rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between sm:justify-start gap-3 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-gradient-to-tr from-orange-500 to-amber-400 text-white w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-bold shadow-sm shrink-0">
+                                <i class="fa-solid fa-children text-base sm:text-lg"></i>
+                            </div>
+                            <div class="text-xs sm:text-sm text-orange-700 font-semibold">全校錄取總人數</div>
+                        </div>
+                        <div class="text-2xl font-bold text-orange-900" id="total-school-count">0 <span class="text-sm font-normal">人</span></div>
+                    </div>
+                </div>
 
-    <main>
-      <section class="view show" id="view-home">
-        <h2 class="section-title"><span class="title-emoji" style="background:#ff5d8f" aria-hidden="true">★</span>各班錄取人數總覽</h2>
-        <p class="section-sub">目前已報名且錄取的人數統計，點任一班級卡片即可看完整名單。</p>
-        <div class="summary-grid" id="summaryGrid"></div>
-        <div class="total-banner">
-          <div class="left">
-            <span class="trophy" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a4a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.5 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.5 3.5-4 3.5"/></svg></span>
-            <span>全校合計 <b id="totalCount">53 人</b></span>
-          </div>
-          <span class="days-pill" id="totalDays"></span>
-        </div>
-      </section>
+                <!-- 各班人數卡片網格 (手機版雙欄排列，省空間又好點選) -->
+                <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 mb-6 sm:mb-8" id="class-summary-cards">
+                    <!-- 動態生成卡片 -->
+                </div>
 
-      <section class="view" id="view-class">
-        <button class="back-link" id="backHome" type="button">← 回到人數總覽</button>
-        <div class="class-hero" id="classHero">
-          <div class="ch-left">
-            <span class="ch-bubble" id="classBubble">一</span>
-            <div>
-              <h2><span id="classTitle">一甲</span> 錄取名單</h2>
-              <p>已報名且錄取的學生</p>
+                <!-- 統計簡表 -->
+                <div class="overflow-x-auto rounded-2xl border border-orange-100">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-orange-50/80 text-orange-900 text-sm sm:text-base border-b border-orange-100">
+                                <th class="py-3 sm:py-4 px-3.5 sm:px-5 font-semibold">班級</th>
+                                <th class="py-3 sm:py-4 px-3.5 sm:px-5 font-semibold text-center">錄取人數</th>
+                                <th class="py-3 sm:py-4 px-3.5 sm:px-5 font-semibold text-right">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-table-body" class="divide-y divide-orange-50 text-sm sm:text-base">
+                            <!-- 動態生成表格列 -->
+                        </tbody>
+                    </table>
+                </div>
             </div>
-          </div>
-          <div class="ch-stats">
-            <span class="count-pill" id="classCount"></span>
-            <span class="count-pill" id="classDays"></span>
-          </div>
-        </div>
-        <div id="classListWrap"></div>
-      </section>
+        </section>
+
+        <!-- 頁面 2：各班錄取名單查詢 -->
+        <section id="view-class" class="hidden fade-in space-y-5 sm:space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border border-orange-100 p-4 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-orange-100 pb-4 sm:pb-5 mb-5 sm:mb-6">
+                    <div class="flex items-center justify-between sm:justify-start gap-3">
+                        <div class="flex items-center gap-3">
+                            <span id="class-badge" class="bg-gradient-to-tr from-orange-500 to-amber-400 text-white text-base sm:text-lg font-bold px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl shadow-sm shrink-0">
+                                1甲
+                            </span>
+                            <div>
+                                <h2 class="text-lg sm:text-2xl font-bold text-stone-800">錄取學生名單</h2>
+                                <p class="text-stone-500 text-xs sm:text-sm mt-0.5">本班共錄取 <strong class="text-orange-600" id="class-student-count">0</strong> 位小朋友</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="switchTab('home')" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-orange-50 hover:bg-orange-100 active:bg-orange-200 text-orange-700 rounded-xl text-sm font-medium transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> 返回人數總表
+                    </button>
+                </div>
+
+                <!-- 手機版專用：卡片式學生名單 (免左右滑動，單手好閱讀) -->
+                <div id="class-student-cards-mobile" class="sm:hidden space-y-3">
+                    <!-- 動態生成手機版學生卡片 -->
+                </div>
+
+                <!-- 平板/電腦版專用：表格清單 -->
+                <div class="hidden sm:block overflow-x-auto rounded-2xl border border-orange-100">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-orange-50/80 text-orange-900 text-base border-b border-orange-100">
+                                <th class="py-4 px-5 font-semibold w-28 text-center">座號</th>
+                                <th class="py-4 px-5 font-semibold w-40">學生姓名</th>
+                                <th class="py-4 px-5 font-semibold w-36 text-center">上課天數</th>
+                                <th class="py-4 px-5 font-semibold">備註事項</th>
+                            </tr>
+                        </thead>
+                        <tbody id="class-student-list" class="divide-y divide-orange-50 text-base sm:text-lg">
+                            <!-- 動態生成名單 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 頁面 3：後台管理 -->
+        <section id="view-admin" class="hidden fade-in space-y-5 sm:space-y-6">
+            <!-- 強制更改預設密碼警告區塊 -->
+            <div id="force-password-banner" class="hidden bg-rose-50 border-l-4 border-rose-500 p-4 sm:p-5 rounded-r-2xl shadow-sm">
+                <div class="flex items-start gap-3 sm:gap-4">
+                    <div class="text-rose-500 text-xl sm:text-2xl mt-0.5 shrink-0">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-rose-900 font-bold text-base sm:text-lg">安全提醒：請立即更改預設密碼</h3>
+                        <p class="text-rose-800 text-xs sm:text-sm mt-1">
+                            您目前使用的是系統預設密碼。基於資訊安全規範，進入後台後<strong>必須立即設定新密碼</strong>才能解鎖名單管理功能。密碼一經更改，預設密碼將立即永久失效。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 密碼設定卡片 -->
+            <div id="password-change-card" class="bg-white rounded-3xl shadow-sm border border-orange-100 p-4 sm:p-8">
+                <h2 class="text-base sm:text-xl font-bold text-stone-800 flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-key text-orange-500"></i>
+                    <span id="pwd-card-title">變更管理員密碼</span>
+                </h2>
+                <form id="change-password-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 items-end">
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">設定新密碼 <span class="text-rose-500">*</span></label>
+                        <input type="password" id="new-password" required minlength="4" placeholder="請輸入新密碼 (至少4碼)"
+                            class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">確認新密碼 <span class="text-rose-500">*</span></label>
+                        <input type="password" id="confirm-password" required minlength="4" placeholder="請再次輸入新密碼"
+                            class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none transition">
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full py-3 px-5 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-medium rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check"></i> 儲存並啟用新密碼
+                        </button>
+                    </div>
+                </form>
+
+                <!-- 跨瀏覽器專用同步連結區塊 -->
+                <div id="cross-browser-share-box" class="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-orange-100">
+                    <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-sm sm:text-base font-bold text-amber-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-share-nodes text-orange-500"></i>
+                                    跨瀏覽器 / 跨裝置同步通行碼
+                                </h3>
+                                <p class="text-xs sm:text-sm text-amber-800 mt-1">
+                                    若使用<strong>不同瀏覽器（如 Edge、Safari、手機或無痕視窗）</strong>開啟時因預覽環境隔離而未自動同步，請點擊複製下方<strong>「同步通行碼」</strong>，並在另一個瀏覽器的登入視窗貼上匯入，新密碼即刻生效！
+                                </p>
+                            </div>
+                            <button type="button" onclick="copySyncToken()" class="w-full sm:w-auto shrink-0 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-medium rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i> 複製同步通行碼
+                            </button>
+                        </div>
+                        <div>
+                            <input type="text" id="share-sync-token" readonly onclick="this.select()"
+                                class="w-full px-3.5 py-2 text-xs font-mono bg-white text-stone-600 rounded-xl border border-amber-200 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 名單管理主功能區 (變更密碼後解鎖) -->
+            <div id="admin-management-area" class="space-y-5 sm:space-y-6">
+                <!-- 新增學生表單 -->
+                <div class="bg-white rounded-3xl shadow-sm border border-orange-100 p-4 sm:p-8">
+                    <div class="flex items-center justify-between border-b border-orange-100 pb-4 mb-5">
+                        <h2 class="text-base sm:text-xl font-bold text-stone-800 flex items-center gap-2">
+                            <i class="fa-solid fa-user-plus text-orange-500"></i>
+                            新增錄取學生名單
+                        </h2>
+                        <button onclick="logoutAdmin()" class="text-xs sm:text-sm text-stone-500 hover:text-rose-600 font-medium flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-rose-50 transition">
+                            <i class="fa-solid fa-right-from-bracket"></i> 登出後台
+                        </button>
+                    </div>
+
+                    <form id="add-student-form" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end">
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">班級 <span class="text-rose-500">*</span></label>
+                            <select id="add-class" required class="w-full px-3.5 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none bg-white">
+                                <option value="1甲">1甲</option>
+                                <option value="2甲">2甲</option>
+                                <option value="3甲">3甲</option>
+                                <option value="4甲">4甲</option>
+                                <option value="5甲">5甲</option>
+                                <option value="6甲">6甲</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">座號 <span class="text-rose-500">*</span></label>
+                            <input type="number" id="add-seat" required min="1" max="50" placeholder="例如：1"
+                                class="w-full px-3.5 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none">
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <label class="block text-sm font-medium text-stone-700 mb-1">學生姓名 <span class="text-rose-500">*</span></label>
+                            <input type="text" id="add-name" required placeholder="請輸入姓名"
+                                class="w-full px-3.5 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none">
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <label class="block text-sm font-medium text-stone-700 mb-1">上課天數 <span class="text-rose-500">*</span></label>
+                            <input type="number" id="add-days" required min="1" max="30" value="7"
+                                class="w-full px-3.5 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none">
+                        </div>
+                        <div class="col-span-2 lg:col-span-1">
+                            <label class="block text-sm font-medium text-stone-700 mb-1">備註</label>
+                            <input type="text" id="add-note" placeholder="選填 (如：只上1/21)"
+                                class="w-full px-3.5 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none">
+                        </div>
+                        <div class="col-span-2 lg:col-span-5 flex justify-end mt-1 sm:mt-2">
+                            <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-medium rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus"></i> 加入錄取名單
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 現有名單管理與刪除 -->
+                <div class="bg-white rounded-3xl shadow-sm border border-orange-100 p-4 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-orange-100 pb-4 mb-5">
+                        <div>
+                            <h2 class="text-base sm:text-xl font-bold text-stone-800 flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-orange-500"></i>
+                                現有錄取名單管理
+                            </h2>
+                            <p class="text-stone-500 text-xs sm:text-sm mt-0.5">可依班級篩選並刪除學生資料</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-sm font-medium text-stone-600 shrink-0">篩選班級：</label>
+                            <select id="admin-filter-class" onchange="renderAdminTable()" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm focus:ring-2 focus:ring-orange-400 outline-none bg-white">
+                                <option value="ALL">全部班級</option>
+                                <option value="1甲">1甲</option>
+                                <option value="2甲">2甲</option>
+                                <option value="3甲">3甲</option>
+                                <option value="4甲">4甲</option>
+                                <option value="5甲">5甲</option>
+                                <option value="6甲">6甲</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 手機版專用：卡片式後台名單管理 -->
+                    <div id="admin-student-cards-mobile" class="sm:hidden space-y-3">
+                        <!-- 動態生成手機版後台卡片 -->
+                    </div>
+
+                    <!-- 平板/電腦版專用：後台表格清單 -->
+                    <div class="hidden sm:block overflow-x-auto rounded-2xl border border-orange-100">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-orange-50/80 text-orange-900 text-base border-b border-orange-100">
+                                    <th class="py-3.5 px-4 font-semibold w-24">班級</th>
+                                    <th class="py-3.5 px-4 font-semibold w-24 text-center">座號</th>
+                                    <th class="py-3.5 px-4 font-semibold w-36">姓名</th>
+                                    <th class="py-3.5 px-4 font-semibold w-32 text-center">上課天數</th>
+                                    <th class="py-3.5 px-4 font-semibold">備註</th>
+                                    <th class="py-3.5 px-4 font-semibold w-28 text-center">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-student-list" class="divide-y divide-orange-50 text-base">
+                                <!-- 動態生成後台名單 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer>五福國小 2027 寒假課後照顧班</footer>
+    <!-- 頁尾 -->
+    <footer class="bg-orange-50/60 border-t border-orange-100 py-5 sm:py-6 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-stone-500 text-xs sm:text-sm">
+            <p>© 2027 五福國小 學輔處</p>
+        </div>
+    </footer>
 
-    <script>
-      var CLASSES = ["一甲","二甲","三甲","四甲","五甲","六甲"];
-      var CLASS_COLORS = {"一甲":"#ff5d8f","二甲":"#ff8a3d","三甲":"#00bfa6","四甲":"#4361ee","五甲":"#9d4edd","六甲":"#ff6b35"};
-      var CLASS_SHORT = {"一甲":"一","二甲":"二","三甲":"三","四甲":"四","五甲":"五","六甲":"六"};
+    <!-- 密碼驗證登入 Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-xl max-w-md w-full p-6 sm:p-8 fade-in border border-orange-100">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-xl font-bold text-stone-800 flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-orange-500"></i> 後台管理驗證
+                </h3>
+                <button onclick="closeLoginModal()" class="text-stone-400 hover:text-stone-600 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <p class="text-stone-600 text-sm mb-2">請輸入管理員密碼以進入後台管理系統。</p>
+            <div id="login-status-hint" class="text-xs text-stone-500 bg-orange-50 border border-orange-100 rounded-xl px-3 py-2 mb-4 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-info text-orange-500"></i> <span>正在確認雲端密碼狀態...</span>
+            </div>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <input type="password" id="login-password-input" required placeholder="請輸入管理密碼"
+                        class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none text-base">
+                    <p id="login-error-msg" class="text-rose-600 text-sm mt-2 hidden flex items-center gap-1">
+                        <i class="fa-solid fa-circle-exclamation"></i> <span>密碼錯誤，請重新輸入！</span>
+                    </p>
+                </div>
 
-      var students = [
-        {cls:"一甲",seat:1,name:"陳柏叡",days:7,note:""},
-        {cls:"一甲",seat:2,name:"陳靖嘉",days:7,note:""},
-        {cls:"一甲",seat:3,name:"林子芯",days:4,note:"只上1/21、22、27、28"},
-        {cls:"一甲",seat:5,name:"李辰晞",days:7,note:""},
-        {cls:"二甲",seat:1,name:"李辰恩",days:7,note:""},
-        {cls:"二甲",seat:2,name:"黃程興",days:7,note:""},
-        {cls:"二甲",seat:3,name:"賴鐳文",days:7,note:""},
-        {cls:"二甲",seat:4,name:"王建富",days:7,note:""},
-        {cls:"二甲",seat:5,name:"陳威愷",days:7,note:""},
-        {cls:"二甲",seat:6,name:"許乃浩",days:7,note:""},
-        {cls:"二甲",seat:8,name:"楊侑諺",days:7,note:""},
-        {cls:"二甲",seat:9,name:"洪士益",days:7,note:""},
-        {cls:"二甲",seat:10,name:"幸允莫",days:7,note:""},
-        {cls:"二甲",seat:11,name:"葉竣翔",days:7,note:""},
-        {cls:"二甲",seat:12,name:"曾郁芯",days:7,note:""},
-        {cls:"二甲",seat:13,name:"黃歆媛",days:7,note:""},
-        {cls:"三甲",seat:1,name:"張翔泓",days:7,note:""},
-        {cls:"三甲",seat:6,name:"盧喬文",days:7,note:""},
-        {cls:"三甲",seat:7,name:"江鈞皓",days:7,note:""},
-        {cls:"三甲",seat:12,name:"林廷沛",days:7,note:""},
-        {cls:"三甲",seat:13,name:"廖怡姍",days:7,note:""},
-        {cls:"四甲",seat:1,name:"魏辰燊",days:2,note:"只上1/21-1/22"},
-        {cls:"四甲",seat:2,name:"邱柏傑",days:4,note:""},
-        {cls:"四甲",seat:3,name:"吳建均",days:4,note:""},
-        {cls:"四甲",seat:4,name:"陳品睿",days:4,note:""},
-        {cls:"四甲",seat:5,name:"詹傑勝",days:4,note:""},
-        {cls:"四甲",seat:7,name:"賴信孝",days:4,note:""},
-        {cls:"四甲",seat:8,name:"莊坤軒",days:4,note:""},
-        {cls:"四甲",seat:9,name:"黃昱鑫",days:4,note:""},
-        {cls:"四甲",seat:10,name:"梁辰宇",days:4,note:""},
-        {cls:"四甲",seat:11,name:"邱楷霖",days:4,note:""},
-        {cls:"四甲",seat:12,name:"王彥璋",days:4,note:""},
-        {cls:"四甲",seat:13,name:"林家禾",days:4,note:""},
-        {cls:"四甲",seat:14,name:"陳香伃",days:4,note:""},
-        {cls:"四甲",seat:15,name:"張雅婷",days:4,note:""},
-        {cls:"四甲",seat:19,name:"吳詩涵",days:4,note:""},
-        {cls:"四甲",seat:21,name:"幸允菲",days:4,note:""},
-        {cls:"四甲",seat:22,name:"陳姵妤",days:4,note:""},
-        {cls:"四甲",seat:23,name:"林宣亞",days:4,note:""},
-        {cls:"五甲",seat:2,name:"陳詠贊",days:4,note:""},
-        {cls:"五甲",seat:5,name:"許乃文",days:4,note:""},
-        {cls:"五甲",seat:9,name:"謝芷燁",days:4,note:""},
-        {cls:"五甲",seat:12,name:"周恩朵",days:2,note:"只上1/21-1/22"},
-        {cls:"五甲",seat:13,name:"林沛璇",days:4,note:""},
-        {cls:"五甲",seat:14,name:"黃靈真",days:4,note:""},
-        {cls:"六甲",seat:1,name:"黃梓銨",days:4,note:""},
-        {cls:"六甲",seat:2,name:"盧禹杰",days:4,note:""},
-        {cls:"六甲",seat:3,name:"周柏任",days:2,note:"只上1/21-1/22"},
-        {cls:"六甲",seat:5,name:"陳仕峰",days:4,note:""},
-        {cls:"六甲",seat:6,name:"林洛緯",days:4,note:""},
-        {cls:"六甲",seat:7,name:"張悟明",days:4,note:""},
-        {cls:"六甲",seat:8,name:"魏聖洹",days:4,note:""},
-        {cls:"六甲",seat:9,name:"許乃丞",days:4,note:""}
-      ];
+                <!-- 跨瀏覽器匯入同步碼折疊區 -->
+                <div class="pt-1 border-t border-orange-100">
+                    <button type="button" onclick="toggleImportTokenBox()" class="text-xs text-orange-600 hover:text-orange-800 font-medium flex items-center gap-1">
+                        <i class="fa-solid fa-key"></i> 從其他瀏覽器切換過來？點此貼上「同步通行碼」
+                    </button>
+                    <div id="import-token-box" class="hidden mt-2.5 p-3 bg-amber-50/80 border border-amber-200 rounded-xl space-y-2">
+                        <p class="text-[11px] text-amber-800">貼上從原瀏覽器後台複製的同步通行碼，即可同步最新密碼與名單：</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="import-token-input" placeholder="請貼上 WUFU-... 同步碼"
+                                class="flex-1 px-3 py-1.5 text-xs font-mono bg-white rounded-lg border border-amber-300 focus:outline-none">
+                            <button type="button" onclick="applyImportedToken()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-medium rounded-lg shrink-0">
+                                套用同步
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-      var currentView = "home";
-      var currentClass = "一甲";
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeLoginModal()" class="flex-1 py-2.5 px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium rounded-xl transition">
+                        取消
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 px-4 bg-orange-500 hover:bg-orange-600 text-white font-medium rounded-xl shadow-sm transition">
+                        確認進入
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-      function $(id){ return document.getElementById(id); }
-      function esc(s){
-        return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
-          return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    <!-- 自訂刪除確認 Modal (取代原生 confirm) -->
+    <div id="delete-modal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-xl max-w-sm w-full p-6 fade-in border border-orange-100">
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4 text-xl">
+                    <i class="fa-solid fa-trash-can"></i>
+                </div>
+                <h3 class="text-lg font-bold text-stone-800 mb-2">確定要刪除此筆名單嗎？</h3>
+                <p id="delete-target-info" class="text-stone-600 text-sm mb-6">即將刪除學生資料，此操作無法復原。</p>
+                <div class="flex gap-3">
+                    <button onclick="closeDeleteModal()" class="flex-1 py-2.5 px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium rounded-xl transition">
+                        取消
+                    </button>
+                    <button id="confirm-delete-btn" class="flex-1 py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white font-medium rounded-xl shadow-sm transition">
+                        確定刪除
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全域提示訊息 Toast (取代原生 alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, getDocFromServer, getDocs, getDocsFromServer, setDoc, onSnapshot, collection, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 0. 雲端資料庫與狀態初始化
+        // ==========================================
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const envAppId = typeof __app_id !== 'undefined' && __app_id ? String(__app_id) : 'default-app-id';
+        const CONFIG_DOC_ID = 'admin_password_config';
+
+        const CLASSES = ['1甲', '2甲', '3甲', '4甲', '5甲', '6甲'];
+        const DEFAULT_PWD = '23396119';
+
+        // 預設錄取名單資料
+        const INITIAL_STUDENTS = [
+            // 一甲 (4人)
+            { id: '1', className: '1甲', seat: 1, name: '陳柏叡', days: 7, note: '' },
+            { id: '2', className: '1甲', seat: 2, name: '陳靖嘉', days: 7, note: '' },
+            { id: '3', className: '1甲', seat: 3, name: '林子芯', days: 4, note: '只上1/21、22、27、28' },
+            { id: '4', className: '1甲', seat: 5, name: '李辰晞', days: 7, note: '' },
+            // 二甲 (12人)
+            { id: '5', className: '2甲', seat: 1, name: '李辰恩', days: 7, note: '' },
+            { id: '6', className: '2甲', seat: 2, name: '黃程興', days: 7, note: '' },
+            { id: '7', className: '2甲', seat: 3, name: '賴鐳文', days: 7, note: '' },
+            { id: '8', className: '2甲', seat: 4, name: '王建富', days: 7, note: '' },
+            { id: '9', className: '2甲', seat: 5, name: '陳威愷', days: 7, note: '' },
+            { id: '10', className: '2甲', seat: 6, name: '許乃浩', days: 7, note: '' },
+            { id: '11', className: '2甲', seat: 8, name: '楊侑諺', days: 7, note: '' },
+            { id: '12', className: '2甲', seat: 9, name: '洪士益', days: 7, note: '' },
+            { id: '13', className: '2甲', seat: 10, name: '幸允莫', days: 7, note: '' },
+            { id: '14', className: '2甲', seat: 11, name: '葉竣翔', days: 7, note: '' },
+            { id: '15', className: '2甲', seat: 12, name: '曾郁芯', days: 7, note: '' },
+            { id: '16', className: '2甲', seat: 13, name: '黃歆媛', days: 7, note: '' },
+            // 三甲 (6人)
+            { id: '17', className: '3甲', seat: 1, name: '張翔泓', days: 7, note: '' },
+            { id: '54', className: '3甲', seat: 2, name: '黃程裕', days: 7, note: '' },
+            { id: '18', className: '3甲', seat: 6, name: '盧喬文', days: 7, note: '' },
+            { id: '19', className: '3甲', seat: 7, name: '江鈞皓', days: 7, note: '' },
+            { id: '20', className: '3甲', seat: 12, name: '林廷沛', days: 7, note: '' },
+            { id: '21', className: '3甲', seat: 13, name: '廖怡姍', days: 7, note: '' },
+            // 四甲 (18人)
+            { id: '22', className: '4甲', seat: 1, name: '魏辰燊', days: 2, note: '只上1/21-1/22' },
+            { id: '23', className: '4甲', seat: 2, name: '邱柏傑', days: 4, note: '' },
+            { id: '24', className: '4甲', seat: 3, name: '吳建均', days: 4, note: '' },
+            { id: '25', className: '4甲', seat: 4, name: '陳品睿', days: 4, note: '' },
+            { id: '26', className: '4甲', seat: 5, name: '詹傑勝', days: 4, note: '' },
+            { id: '27', className: '4甲', seat: 7, name: '賴信孝', days: 4, note: '' },
+            { id: '28', className: '4甲', seat: 8, name: '莊坤軒', days: 4, note: '' },
+            { id: '29', className: '4甲', seat: 9, name: '黃昱鑫', days: 4, note: '' },
+            { id: '30', className: '4甲', seat: 10, name: '梁辰宇', days: 4, note: '' },
+            { id: '31', className: '4甲', seat: 11, name: '邱楷霖', days: 4, note: '' },
+            { id: '32', className: '4甲', seat: 12, name: '王彥璋', days: 4, note: '' },
+            { id: '33', className: '4甲', seat: 13, name: '林家禾', days: 4, note: '' },
+            { id: '34', className: '4甲', seat: 14, name: '陳香伃', days: 4, note: '' },
+            { id: '35', className: '4甲', seat: 15, name: '張雅婷', days: 4, note: '' },
+            { id: '36', className: '4甲', seat: 19, name: '吳詩涵', days: 4, note: '' },
+            { id: '37', className: '4甲', seat: 21, name: '幸允菲', days: 4, note: '' },
+            { id: '38', className: '4甲', seat: 22, name: '陳姵妤', days: 4, note: '' },
+            { id: '39', className: '4甲', seat: 23, name: '林宣亞', days: 4, note: '' },
+            // 五甲 (6人)
+            { id: '40', className: '5甲', seat: 2, name: '陳詠贊', days: 4, note: '' },
+            { id: '41', className: '5甲', seat: 5, name: '許乃文', days: 4, note: '' },
+            { id: '42', className: '5甲', seat: 9, name: '謝芷燁', days: 4, note: '' },
+            { id: '43', className: '5甲', seat: 12, name: '周恩朵', days: 2, note: '只上1/21-1/22' },
+            { id: '44', className: '5甲', seat: 13, name: '林沛璇', days: 4, note: '' },
+            { id: '45', className: '5甲', seat: 14, name: '黃靈真', days: 4, note: '' },
+            // 六甲 (8人)
+            { id: '46', className: '6甲', seat: 1, name: '黃梓銨', days: 4, note: '' },
+            { id: '47', className: '6甲', seat: 2, name: '盧禹杰', days: 4, note: '' },
+            { id: '48', className: '6甲', seat: 3, name: '周柏任', days: 2, note: '只上1/21-1/22' },
+            { id: '49', className: '6甲', seat: 5, name: '陳仕峰', days: 4, note: '' },
+            { id: '50', className: '6甲', seat: 6, name: '林洛緯', days: 4, note: '' },
+            { id: '51', className: '6甲', seat: 7, name: '張悟明', days: 4, note: '' },
+            { id: '52', className: '6甲', seat: 8, name: '魏聖洹', days: 4, note: '' },
+            { id: '53', className: '6甲', seat: 9, name: '許乃丞', days: 4, note: '' }
+        ];
+
+        // 應用程式狀態
+        let students = [...INITIAL_STUDENTS];
+        let currentPassword = DEFAULT_PWD;
+        let isDefaultPassword = true;
+        let currentTab = 'home';
+        let isAdminLoggedIn = false;
+        let pendingDeleteId = null;
+        let isCloudReady = false;
+
+        // ==========================================
+        // 跨瀏覽器網址狀態編碼/解碼 (解決不同瀏覽器預覽沙盒隔離問題)
+        // ==========================================
+        function encodeStateToHash(pwd, isDef, studentList) {
+            try {
+                const compactStudents = studentList.map(s => [s.id, s.className, s.seat, s.name, s.days, s.note || '']);
+                const payload = JSON.stringify({
+                    p: pwd,
+                    d: isDef ? 1 : 0,
+                    s: compactStudents,
+                    t: Date.now()
+                });
+                const bytes = new TextEncoder().encode(payload);
+                let binString = '';
+                for (let i = 0; i < bytes.length; i++) {
+                    binString += String.fromCharCode(bytes[i]);
+                }
+                return btoa(binString).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            } catch (e) {
+                console.error('狀態編碼失敗:', e);
+                return '';
+            }
+        }
+
+        function decodeStateFromHash(hashStr) {
+            try {
+                if (!hashStr) return null;
+                let base64 = hashStr.replace(/-/g, '+').replace(/_/g, '/');
+                while (base64.length % 4) base64 += '=';
+                const binString = atob(base64);
+                const bytes = new Uint8Array(binString.length);
+                for (let i = 0; i < binString.length; i++) {
+                    bytes[i] = binString.charCodeAt(i);
+                }
+                const jsonStr = new TextDecoder().decode(bytes);
+                const parsed = JSON.parse(jsonStr);
+                if (!parsed || typeof parsed.p !== 'string') return null;
+                const restoredStudents = Array.isArray(parsed.s)
+                    ? parsed.s.map(item => ({
+                        id: item[0],
+                        className: item[1],
+                        seat: Number(item[2]),
+                        name: item[3],
+                        days: Number(item[4]),
+                        note: item[5] || ''
+                    }))
+                    : null;
+                return {
+                    password: parsed.p,
+                    isDefault: parsed.d === 1,
+                    students: restoredStudents,
+                    updatedAt: parsed.t || 0
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function syncShareUrl() {
+            const token = encodeStateToHash(currentPassword, isDefaultPassword, students);
+            if (!token) return;
+            const formattedToken = `WUFU-${token}`;
+            try {
+                window.history.replaceState(null, '', `#sync=${token}`);
+            } catch (e) {
+                // 部分嚴格 iframe 環境可能限制 replaceState，忽略即可
+            }
+            const tokenInput = document.getElementById('share-sync-token');
+            if (tokenInput) {
+                tokenInput.value = formattedToken;
+            }
+        }
+
+        window.copySyncToken = function() {
+            syncShareUrl();
+            const tokenInput = document.getElementById('share-sync-token');
+            if (!tokenInput) return;
+            tokenInput.select();
+            tokenInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('已複製同步通行碼！請到另一個瀏覽器的【後台管理】視窗貼上套用。', 'success');
+            } catch (err) {
+                showToast('請手動全選並複製下方通行碼框內容', 'info');
+            }
+        };
+
+        window.toggleImportTokenBox = function() {
+            const box = document.getElementById('import-token-box');
+            if (box) {
+                box.classList.toggle('hidden');
+                if (!box.classList.contains('hidden')) {
+                    document.getElementById('import-token-input')?.focus();
+                }
+            }
+        };
+
+        window.applyImportedToken = async function() {
+            const rawInput = (document.getElementById('import-token-input')?.value || '').trim();
+            if (!rawInput) {
+                showToast('請先貼上同步通行碼！', 'error');
+                return;
+            }
+            const cleanToken = rawInput.startsWith('WUFU-') ? rawInput.slice(5) : (rawInput.includes('#sync=') ? rawInput.split('#sync=')[1] : rawInput);
+            const decoded = decodeStateFromHash(cleanToken);
+            if (!decoded || !decoded.password) {
+                showToast('同步通行碼格式無效，請確認是否完整複製！', 'error');
+                return;
+            }
+
+            currentPassword = decoded.password;
+            isDefaultPassword = decoded.isDefault;
+            if (decoded.students && decoded.students.length > 0) {
+                students = decoded.students;
+            }
+            syncShareUrl();
+            renderHome();
+            if (CLASSES.includes(currentTab)) {
+                renderClassView(currentTab);
+            }
+
+            // 若目前瀏覽器有雲端連線，也順便將同步過來的最新設定寫入本地雲端空間
+            if (db) {
+                const user = await ensureAuth();
+                if (user) {
+                    try {
+                        await setDoc(getConfigDocRef(), {
+                            password: currentPassword,
+                            isDefault: isDefaultPassword,
+                            updatedAt: Date.now()
+                        });
+                        for (const stu of students) {
+                            await setDoc(doc(db, 'artifacts', envAppId, 'public', 'data', 'students', String(stu.id)), stu);
+                        }
+                    } catch (e) {
+                        console.warn('寫入本地沙盒雲端略過:', e);
+                    }
+                }
+            }
+
+            const hintEl = document.getElementById('login-status-hint');
+            if (hintEl) {
+                hintEl.innerHTML = `<i class="fa-solid fa-shield-halved text-emerald-600"></i> <span class="text-emerald-800 font-medium">同步成功！已套用管理員新密碼（預設密碼已失效）</span>`;
+            }
+            updateSyncBadge(isDefaultPassword ? '已同步 (預設密碼)' : '已同步 (新密碼已生效)', true);
+            document.getElementById('import-token-box')?.classList.add('hidden');
+            document.getElementById('login-error-msg')?.classList.add('hidden');
+            showToast('同步成功！請立即輸入您的「新密碼」進入後台。', 'success');
+            document.getElementById('login-password-input')?.focus();
+        };
+
+        // 頁面載入時優先檢查網址列是否帶有跨瀏覽器同步參數 (#sync=...)
+        function applyInitialUrlSync() {
+            const hash = window.location.hash || '';
+            if (hash.startsWith('#sync=')) {
+                const token = hash.slice(6);
+                const decoded = decodeStateFromHash(token);
+                if (decoded && decoded.password) {
+                    currentPassword = decoded.password;
+                    isDefaultPassword = decoded.isDefault;
+                    if (decoded.students && decoded.students.length > 0) {
+                        students = decoded.students;
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+        const hasUrlSync = applyInitialUrlSync();
+
+        function updateSyncBadge(statusText, isSuccess = true) {
+            const badge = document.getElementById('cloud-sync-badge');
+            if (!badge) return;
+            if (isSuccess) {
+                badge.className = 'text-[11px] bg-emerald-500/85 text-white px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm';
+                badge.innerHTML = `<i class="fa-solid fa-cloud-check text-[10px]"></i> ${statusText}`;
+            } else {
+                badge.className = 'text-[11px] bg-rose-500/85 text-white px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm';
+                badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-[10px]"></i> ${statusText}`;
+            }
+        }
+
+        // 嘗試初始化 Firebase 雲端連線
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            } else {
+                updateSyncBadge(hasUrlSync && !isDefaultPassword ? '跨瀏覽器已同步 (新密碼已生效)' : '單機模式 (可用專屬網址跨瀏覽器)', true);
+            }
+        } catch (err) {
+            console.error("Firebase 初始化錯誤:", err);
+            updateSyncBadge('單機模式 (可用專屬網址跨瀏覽器)', true);
+        }
+
+        function getStudentsCollectionRef() {
+            return collection(db, 'artifacts', envAppId, 'public', 'data', 'students');
+        }
+
+        function getConfigDocRef() {
+            return doc(db, 'artifacts', envAppId, 'public', 'data', 'students', CONFIG_DOC_ID);
+        }
+
+        // 確保通過 Firebase 匿名或自訂驗證
+        async function ensureAuth() {
+            if (!auth) return null;
+            if (auth.currentUser) {
+                currentUser = auth.currentUser;
+                return currentUser;
+            }
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+                return currentUser;
+            } catch (err) {
+                console.error("Firebase 驗證失敗:", err);
+                return null;
+            }
+        }
+
+        // 主動從雲端伺服器讀取最新管理員密碼設定
+        async function fetchLatestPasswordConfig() {
+            const hintEl = document.getElementById('login-status-hint');
+            const urlSynced = applyInitialUrlSync();
+            if (urlSynced && !isDefaultPassword) {
+                updateSyncBadge('跨瀏覽器已同步 (新密碼已生效)', true);
+                if (hintEl) hintEl.innerHTML = `<i class="fa-solid fa-shield-halved text-emerald-600"></i> <span class="text-emerald-800 font-medium">已套用管理員設定的新密碼（預設密碼已失效）</span>`;
+            }
+
+            if (!db) {
+                if (!urlSynced && hintEl) {
+                    hintEl.innerHTML = `<i class="fa-solid fa-circle-info text-amber-600"></i> <span>目前為單機環境，若要在其他瀏覽器使用新密碼，請貼上後台產生的「跨瀏覽器專屬網址」</span>`;
+                }
+                return;
+            }
+
+            const user = await ensureAuth();
+            if (!user) {
+                if (!urlSynced && hintEl) {
+                    hintEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-500"></i> <span>雲端驗證失敗，無法讀取最新密碼</span>`;
+                }
+                return;
+            }
+
+            try {
+                const configRef = getConfigDocRef();
+                let docSnap = null;
+                try {
+                    docSnap = await getDocFromServer(configRef);
+                } catch (serverErr) {
+                    docSnap = await getDoc(configRef);
+                }
+
+                if (docSnap && docSnap.exists() && docSnap.data().password) {
+                    const data = docSnap.data();
+                    if (!data.isDefault || !urlSynced) {
+                        currentPassword = String(data.password);
+                        isDefaultPassword = Boolean(data.isDefault);
+                    }
+                    const statusMsg = isDefaultPassword
+                        ? '目前使用系統預設密碼'
+                        : '已偵測到管理員設定的新密碼（預設密碼已失效）';
+                    updateSyncBadge(isDefaultPassword ? '雲端已連線 (預設密碼)' : '雲端已連線 (新密碼已生效)', true);
+                    if (hintEl) hintEl.innerHTML = `<i class="fa-solid fa-shield-halved text-emerald-600"></i> <span class="text-emerald-800 font-medium">${statusMsg}</span>`;
+                } else {
+                    const colRef = getStudentsCollectionRef();
+                    let querySnap;
+                    try {
+                        querySnap = await getDocsFromServer(colRef);
+                    } catch (e) {
+                        querySnap = await getDocs(colRef);
+                    }
+                    let foundConfig = false;
+                    querySnap.forEach((docItem) => {
+                        if (docItem.id === CONFIG_DOC_ID && docItem.data().password) {
+                            currentPassword = String(docItem.data().password);
+                            isDefaultPassword = Boolean(docItem.data().isDefault);
+                            foundConfig = true;
+                        }
+                    });
+
+                    if (foundConfig || !isDefaultPassword) {
+                        const statusMsg = isDefaultPassword ? '目前使用系統預設密碼' : '已偵測到管理員設定的新密碼（預設密碼已失效）';
+                        updateSyncBadge(isDefaultPassword ? '雲端已連線 (預設密碼)' : '雲端已連線 (新密碼已生效)', true);
+                        if (hintEl) hintEl.innerHTML = `<i class="fa-solid fa-shield-halved text-emerald-600"></i> <span class="text-emerald-800 font-medium">${statusMsg}</span>`;
+                    } else {
+                        updateSyncBadge('雲端已連線 (尚未更改密碼)', true);
+                        if (hintEl) hintEl.innerHTML = `<i class="fa-solid fa-key text-amber-600"></i> <span>目前尚未更改過預設密碼</span>`;
+                    }
+                }
+                isCloudReady = true;
+            } catch (err) {
+                console.error("讀取最新密碼設定失敗:", err);
+                if (!urlSynced) {
+                    updateSyncBadge('雲端讀取異常', false);
+                    if (hintEl) hintEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-500"></i> <span>讀取失敗：${escapeHtml(err.message)}</span>`;
+                }
+            }
+        }
+
+        // 初始化雲端即時同步監聽 (密碼設定與學生名單)
+        async function initCloudSync() {
+            if (!db) {
+                syncShareUrl();
+                return;
+            }
+            const user = await ensureAuth();
+            if (!user) return;
+
+            try {
+                await fetchLatestPasswordConfig();
+
+                const studentsColRef = getStudentsCollectionRef();
+                const initialSnap = await getDocs(studentsColRef);
+                const actualStudentDocs = initialSnap.docs.filter(d => d.id !== CONFIG_DOC_ID);
+
+                if (actualStudentDocs.length === 0) {
+                    const seedSource = (hasUrlSync && students.length > 0) ? students : INITIAL_STUDENTS;
+                    for (const stu of seedSource) {
+                        await setDoc(doc(db, 'artifacts', envAppId, 'public', 'data', 'students', String(stu.id)), stu);
+                    }
+                } else {
+                    // 確保預設名單中新增的學生 (如 3甲 2號 黃程裕) 若尚未存在於雲端則自動補入
+                    const hasHuangChengYu = actualStudentDocs.some(d => d.id === '54' || (d.data().className === '3甲' && Number(d.data().seat) === 2 && d.data().name === '黃程裕'));
+                    if (!hasHuangChengYu) {
+                        const newStu = { id: '54', className: '3甲', seat: 2, name: '黃程裕', days: 7, note: '' };
+                        await setDoc(doc(db, 'artifacts', envAppId, 'public', 'data', 'students', '54'), newStu);
+                    }
+                }
+
+                onSnapshot(studentsColRef, (snapshot) => {
+                    const updatedList = [];
+                    snapshot.forEach((docSnap) => {
+                        if (docSnap.id === CONFIG_DOC_ID) {
+                            const cfg = docSnap.data();
+                            if (cfg && cfg.password) {
+                                currentPassword = String(cfg.password);
+                                isDefaultPassword = Boolean(cfg.isDefault);
+                                updateSyncBadge(isDefaultPassword ? '雲端已連線 (預設密碼)' : '雲端已連線 (新密碼已生效)', true);
+                                if (isAdminLoggedIn) {
+                                    updateAdminUIState();
+                                }
+                            }
+                        } else {
+                            updatedList.push(docSnap.data());
+                        }
+                    });
+                    if (updatedList.length > 0 || actualStudentDocs.length > 0) {
+                        students = updatedList;
+                    }
+                    syncShareUrl();
+                    renderHome();
+                    if (CLASSES.includes(currentTab)) {
+                        renderClassView(currentTab);
+                    }
+                    if (currentTab === 'admin' && isAdminLoggedIn) {
+                        renderAdminTable();
+                    }
+                }, (error) => {
+                    console.error("名單即時同步錯誤:", error);
+                });
+
+                isCloudReady = true;
+            } catch (err) {
+                console.error("初始化雲端同步資料失敗:", err);
+                updateSyncBadge('雲端同步受限', false);
+            }
+        }
+
+        // ==========================================
+        // 2. 初始化與導覽控制
+        // ==========================================
+        function init() {
+            renderNavMenu();
+            renderHome();
+            syncShareUrl();
+            initCloudSync();
+        }
+
+        function renderNavMenu() {
+            const nav = document.getElementById('nav-menu');
+            let html = `
+                <button onclick="switchTab('home')" 
+                    class="shrink-0 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-sm sm:text-base font-medium transition flex items-center gap-1.5 ${currentTab === 'home' ? 'bg-white text-orange-600 shadow-sm font-bold' : 'text-white/95 hover:bg-white/20'}">
+                    <i class="fa-solid fa-house"></i> <span>首頁</span>
+                </button>
+            `;
+
+            CLASSES.forEach(cls => {
+                const isActive = currentTab === cls;
+                html += `
+                    <button onclick="switchTab('${cls}')" 
+                        class="shrink-0 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-sm sm:text-base font-medium transition ${isActive ? 'bg-white text-orange-600 shadow-sm font-bold' : 'text-white/95 hover:bg-white/20'}">
+                        ${cls}
+                    </button>
+                `;
+            });
+
+            const isAdminActive = currentTab === 'admin';
+            html += `
+                <button onclick="handleAdminNavClick()" 
+                    class="shrink-0 ml-0 sm:ml-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-sm sm:text-base font-semibold transition flex items-center gap-1.5 ${isAdminActive ? 'bg-amber-200 text-orange-900 shadow-sm' : 'bg-amber-300/90 hover:bg-amber-200 text-orange-950 shadow-sm'}">
+                    <i class="fa-solid fa-gear"></i> <span>後台管理</span>
+                </button>
+            `;
+
+            nav.innerHTML = html;
+        }
+
+        window.switchTab = function(tabName) {
+            currentTab = tabName;
+            renderNavMenu();
+
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-class').classList.add('hidden');
+            document.getElementById('view-admin').classList.add('hidden');
+
+            if (tabName === 'home') {
+                document.getElementById('view-home').classList.remove('hidden');
+                renderHome();
+            } else if (CLASSES.includes(tabName)) {
+                document.getElementById('view-class').classList.remove('hidden');
+                renderClassView(tabName);
+            } else if (tabName === 'admin') {
+                document.getElementById('view-admin').classList.remove('hidden');
+                updateAdminUIState();
+                renderAdminTable();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // ==========================================
+        // 3. 首頁總人數表渲染
+        // ==========================================
+        function renderHome() {
+            const totalCount = students.length;
+            document.getElementById('total-school-count').innerHTML = `${totalCount} <span class="text-sm font-normal">人</span>`;
+
+            const cardsContainer = document.getElementById('class-summary-cards');
+            const tableBody = document.getElementById('summary-table-body');
+            
+            let cardsHtml = '';
+            let tableHtml = '';
+
+            const classThemes = [
+                { badge: 'bg-rose-500', softBg: 'bg-rose-50/70', border: 'hover:border-rose-300', text: 'text-rose-600' },
+                { badge: 'bg-orange-500', softBg: 'bg-orange-50/70', border: 'hover:border-orange-300', text: 'text-orange-600' },
+                { badge: 'bg-amber-500', softBg: 'bg-amber-50/70', border: 'hover:border-amber-300', text: 'text-amber-600' },
+                { badge: 'bg-emerald-500', softBg: 'bg-emerald-50/70', border: 'hover:border-emerald-300', text: 'text-emerald-600' },
+                { badge: 'bg-sky-500', softBg: 'bg-sky-50/70', border: 'hover:border-sky-300', text: 'text-sky-600' },
+                { badge: 'bg-violet-500', softBg: 'bg-violet-50/70', border: 'hover:border-violet-300', text: 'text-violet-600' }
+            ];
+
+            CLASSES.forEach((cls, index) => {
+                const count = students.filter(s => s.className === cls).length;
+                const theme = classThemes[index % classThemes.length];
+
+                cardsHtml += `
+                    <div onclick="switchTab('${cls}')" 
+                        class="group cursor-pointer rounded-2xl border border-orange-100 ${theme.border} ${theme.softBg} hover:bg-white active:scale-[0.98] p-3.5 sm:p-5 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl ${theme.badge} text-white font-bold text-base sm:text-lg flex items-center justify-center shadow-sm group-hover:scale-105 transition shrink-0">
+                                ${cls}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm text-stone-500 font-medium">錄取人數</div>
+                                <div class="text-xl sm:text-2xl font-bold text-stone-800">${count} <span class="text-xs sm:text-sm font-normal text-stone-500">人</span></div>
+                            </div>
+                        </div>
+                        <div class="text-stone-400 group-hover:${theme.text} group-hover:translate-x-1 transition shrink-0">
+                            <i class="fa-solid fa-chevron-right text-base sm:text-lg"></i>
+                        </div>
+                    </div>
+                `;
+
+                tableHtml += `
+                    <tr class="hover:bg-orange-50/50 transition">
+                        <td class="py-3.5 sm:py-4 px-3.5 sm:px-5 font-bold text-stone-800 text-sm sm:text-base">
+                            <span class="inline-block w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full ${theme.badge} mr-2 sm:mr-2.5"></span>${cls}
+                        </td>
+                        <td class="py-3.5 sm:py-4 px-3.5 sm:px-5 text-center font-bold text-orange-600 text-base sm:text-lg">${count} 人</td>
+                        <td class="py-3.5 sm:py-4 px-3.5 sm:px-5 text-right">
+                            <button onclick="switchTab('${cls}')" class="text-orange-600 hover:text-orange-800 font-semibold text-sm sm:text-base hover:underline py-1">
+                                查看名單 <i class="fa-solid fa-arrow-right text-xs sm:text-sm ml-1"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            cardsContainer.innerHTML = cardsHtml;
+            tableBody.innerHTML = tableHtml;
+        }
+
+        // ==========================================
+        // 4. 各班名單查詢渲染 (同步支援手機卡片與電腦表格)
+        // ==========================================
+        function renderClassView(className) {
+            document.getElementById('class-badge').textContent = className;
+            
+            const classStudents = students
+                .filter(s => s.className === className)
+                .sort((a, b) => a.seat - b.seat);
+
+            document.getElementById('class-student-count').textContent = classStudents.length;
+
+            const tbody = document.getElementById('class-student-list');
+            const mobileCards = document.getElementById('class-student-cards-mobile');
+
+            if (classStudents.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="py-12 text-center text-stone-400">
+                            <i class="fa-regular fa-folder-open text-3xl mb-2 block text-orange-300"></i>
+                            目前 ${className} 尚無錄取學生資料
+                        </td>
+                    </tr>
+                `;
+                if (mobileCards) {
+                    mobileCards.innerHTML = `
+                        <div class="py-10 text-center text-stone-400 bg-orange-50/30 rounded-2xl border border-orange-100">
+                            <i class="fa-regular fa-folder-open text-3xl mb-2 block text-orange-300"></i>
+                            目前 ${className} 尚無錄取學生資料
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            // 手機版卡片清單
+            if (mobileCards) {
+                mobileCards.innerHTML = classStudents.map(stu => `
+                    <div class="bg-orange-50/40 border border-orange-100 rounded-2xl p-3.5 flex flex-col gap-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-orange-100 text-orange-800 text-sm font-bold shrink-0">
+                                    ${stu.seat}號
+                                </span>
+                                <span class="font-bold text-stone-800 text-lg">${escapeHtml(stu.name)}</span>
+                            </div>
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${stu.days === 7 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">
+                                上課 ${stu.days} 天
+                            </span>
+                        </div>
+                        ${stu.note ? `
+                            <div class="pt-1.5 border-t border-orange-100/80 flex items-start gap-1.5 text-xs">
+                                <span class="text-stone-400 shrink-0 mt-0.5">備註：</span>
+                                <span class="text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-lg border border-rose-200 font-medium">${escapeHtml(stu.note)}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            }
+
+            // 平板與電腦版表格清單
+            tbody.innerHTML = classStudents.map(stu => `
+                <tr class="hover:bg-orange-50/40 transition">
+                    <td class="py-4 px-5 text-center font-medium text-stone-600">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-orange-100 text-orange-800 text-base font-bold">
+                            ${stu.seat}
+                        </span>
+                    </td>
+                    <td class="py-4 px-5 font-bold text-stone-800 text-lg">${escapeHtml(stu.name)}</td>
+                    <td class="py-4 px-5 text-center">
+                        <span class="inline-block px-3.5 py-1 rounded-full text-sm font-semibold ${stu.days === 7 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">
+                            ${stu.days} 天
+                        </span>
+                    </td>
+                    <td class="py-4 px-5 text-stone-600 text-base">
+                        ${stu.note ? `<span class="text-rose-700 bg-rose-50 px-3 py-1 rounded-lg border border-rose-200 font-medium">${escapeHtml(stu.note)}</span>` : '<span class="text-stone-300">—</span>'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ==========================================
+        // 5. 後台權限驗證與密碼修改邏輯
+        // ==========================================
+        window.handleAdminNavClick = async function() {
+            if (isAdminLoggedIn) {
+                switchTab('admin');
+            } else {
+                document.getElementById('login-password-input').value = '';
+                document.getElementById('login-error-msg').classList.add('hidden');
+                const hintEl = document.getElementById('login-status-hint');
+                if (hintEl) {
+                    hintEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-orange-500"></i> <span>正在確認最新密碼設定...</span>`;
+                }
+                document.getElementById('login-modal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('login-password-input').focus(), 100);
+                await fetchLatestPasswordConfig();
+            }
+        };
+
+        window.closeLoginModal = function() {
+            document.getElementById('login-modal').classList.add('hidden');
+        };
+
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 驗證中...';
+
+            await fetchLatestPasswordConfig();
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
+
+            const inputPwd = document.getElementById('login-password-input').value.trim();
+            const errorMsg = document.getElementById('login-error-msg');
+
+            if (inputPwd === currentPassword) {
+                isAdminLoggedIn = true;
+                errorMsg.classList.add('hidden');
+                closeLoginModal();
+                switchTab('admin');
+                showToast('歡迎進入後台管理系統！', 'success');
+            } else {
+                errorMsg.classList.remove('hidden');
+                if (!isDefaultPassword && inputPwd === DEFAULT_PWD) {
+                    errorMsg.querySelector('span').textContent = '預設密碼已失效，請輸入管理員設定的新密碼！';
+                } else {
+                    errorMsg.querySelector('span').textContent = '密碼錯誤，請重新輸入！';
+                }
+                document.getElementById('login-password-input').value = '';
+                document.getElementById('login-password-input').focus();
+            }
         });
-      }
-      function byClass(cls){ return students.filter(function(s){ return s.cls === cls; }).sort(function(a,b){ return a.seat - b.seat; }); }
-      function totalDaysAll(){ return students.reduce(function(t,s){ return t + s.days; }, 0); }
-      function partialCount(){ return students.filter(function(s){ return s.note; }).length; }
 
-      function buildNav(){
-        var nav = $("mainNav");
-        var html = '<button type="button" class="nav-btn" data-view="home">首頁總覽</button>';
-        CLASSES.forEach(function(cls){
-          html += '<button type="button" class="nav-btn" data-cls="' + cls + '">' + cls +
-                  ' <span class="cnt">' + byClass(cls).length + ' 人</span></button>';
+        window.logoutAdmin = function() {
+            isAdminLoggedIn = false;
+            showToast('已安全登出後台管理系統', 'info');
+            switchTab('home');
+        };
+
+        function updateAdminUIState() {
+            const banner = document.getElementById('force-password-banner');
+            const mgmtArea = document.getElementById('admin-management-area');
+            const pwdTitle = document.getElementById('pwd-card-title');
+            syncShareUrl();
+
+            if (isDefaultPassword) {
+                banner.classList.remove('hidden');
+                pwdTitle.textContent = '立即設定新密碼 (必填)';
+                mgmtArea.classList.add('opacity-40', 'pointer-events-none', 'select-none');
+            } else {
+                banner.classList.add('hidden');
+                pwdTitle.textContent = '變更管理員密碼';
+                mgmtArea.classList.remove('opacity-40', 'pointer-events-none', 'select-none');
+            }
+        }
+
+        // 處理修改密碼表單送出
+        document.getElementById('change-password-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const newPwd = document.getElementById('new-password').value.trim();
+            const confirmPwd = document.getElementById('confirm-password').value.trim();
+
+            if (newPwd.length < 4) {
+                showToast('新密碼長度至少需要 4 個字元！', 'error');
+                return;
+            }
+            if (newPwd === DEFAULT_PWD) {
+                showToast('新密碼不可與系統預設密碼相同！', 'error');
+                return;
+            }
+            if (newPwd !== confirmPwd) {
+                showToast('兩次輸入的新密碼不一致，請重新確認！', 'error');
+                return;
+            }
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 同步儲存中...';
+
+            const newConfigData = {
+                password: newPwd,
+                isDefault: false,
+                updatedAt: Date.now()
+            };
+
+            let cloudSaved = false;
+            if (db) {
+                const user = await ensureAuth();
+                if (user) {
+                    try {
+                        const configRef = getConfigDocRef();
+                        await setDoc(configRef, newConfigData);
+                        const verifySnap = await getDocFromServer(configRef);
+                        if (verifySnap.exists() && verifySnap.data().password === newPwd) {
+                            cloudSaved = true;
+                        }
+                    } catch (err) {
+                        console.error("寫入新密碼至雲端失敗:", err);
+                    }
+                }
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+
+            currentPassword = newPwd;
+            isDefaultPassword = false;
+            syncShareUrl();
+
+            if (cloudSaved) {
+                updateSyncBadge('雲端已連線 (新密碼已生效)', true);
+                showToast('新密碼已儲存！若不同瀏覽器未自動同步，請複製下方「同步通行碼」套用。', 'success');
+            } else {
+                updateSyncBadge('新密碼已生效 (可用同步通行碼跨瀏覽器)', true);
+                showToast('新密碼已啟用！請複製下方「同步通行碼」到其他瀏覽器貼上即可使用新密碼。', 'success');
+            }
+
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            updateAdminUIState();
         });
-        nav.innerHTML = html;
-        var btns = nav.querySelectorAll(".nav-btn");
-        for (var i = 0; i < btns.length; i++){
-          btns[i].addEventListener("click", function(){
-            if (this.getAttribute("data-cls")) showClass(this.getAttribute("data-cls"));
-            else showView("home");
-          });
-        }
-        markNav();
-      }
-      function markNav(){
-        var btns = $("mainNav").querySelectorAll(".nav-btn");
-        for (var i = 0; i < btns.length; i++){
-          var b = btns[i], on = false;
-          if (currentView === "home" && b.getAttribute("data-view") === "home") on = true;
-          if (currentView === "class" && b.getAttribute("data-cls") === currentClass) on = true;
-          b.classList.toggle("active", on);
-        }
-      }
-      function showView(name){
-        currentView = name;
-        var map = {home:"view-home", "class":"view-class"};
-        Object.keys(map).forEach(function(k){ $(map[k]).classList.toggle("show", k === name); });
-        markNav();
-        window.scrollTo({top:0, behavior:"smooth"});
-      }
 
-      function renderHome(){
-        var max = Math.max.apply(null, CLASSES.map(function(c){ return byClass(c).length; }).concat([1]));
-        var html = "";
-        CLASSES.forEach(function(cls){
-          var n = byClass(cls).length;
-          var col = CLASS_COLORS[cls];
-          html += '<button type="button" class="sum-card" data-goto="' + cls + '">' +
-            '<span class="top-bar" style="background:' + col + '"></span>' +
-            '<span class="card-body">' +
-            '<span class="cls-row"><span class="cls-name"><span class="cls-bubble" style="background:' + col + '">' + CLASS_SHORT[cls] + '</span>' + cls + '</span><span class="arrow" aria-hidden="true">›</span></span>' +
-            '<span class="big"><span class="num" style="color:' + col + '">' + n + '</span><small>人錄取</small></span>' +
-            '<span class="bar"><i style="width:' + Math.round(n / max * 100) + '%;background:' + col + '"></i></span>' +
-            '<span class="go" style="color:' + col + '">查看名單 →</span>' +
-            '</span></button>';
+        // ==========================================
+        // 6. 後台新增與刪除名單功能
+        // ==========================================
+        document.getElementById('add-student-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (isDefaultPassword) {
+                showToast('請先更改預設密碼後再進行名單操作！', 'error');
+                return;
+            }
+
+            const className = document.getElementById('add-class').value;
+            const seat = parseInt(document.getElementById('add-seat').value, 10);
+            const name = document.getElementById('add-name').value.trim();
+            const days = parseInt(document.getElementById('add-days').value, 10);
+            const note = document.getElementById('add-note').value.trim();
+
+            if (!name) {
+                showToast('請輸入學生姓名！', 'error');
+                return;
+            }
+
+            const duplicate = students.find(s => s.className === className && s.seat === seat);
+            if (duplicate) {
+                showToast(`${className} ${seat}號 已有學生「${duplicate.name}」，請確認座號是否重複！`, 'error');
+                return;
+            }
+
+            const newStudent = {
+                id: 'stu_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+                className,
+                seat,
+                name,
+                days,
+                note
+            };
+
+            if (db) {
+                const user = await ensureAuth();
+                if (user) {
+                    try {
+                        await setDoc(doc(db, 'artifacts', envAppId, 'public', 'data', 'students', String(newStudent.id)), newStudent);
+                    } catch (err) {
+                        console.error("新增學生至雲端失敗:", err);
+                        showToast('雲端同步失敗，已暫存於本地畫面', 'error');
+                    }
+                }
+            }
+
+            students.push(newStudent);
+            syncShareUrl();
+            renderAdminTable();
+            renderHome();
+            showToast(`已成功新增 ${className} ${seat}號 ${name}！`, 'success');
+            
+            document.getElementById('add-seat').value = '';
+            document.getElementById('add-name').value = '';
+            document.getElementById('add-note').value = '';
+            document.getElementById('add-seat').focus();
         });
-        $("summaryGrid").innerHTML = html;
-        var cards = $("summaryGrid").querySelectorAll("[data-goto]");
-        for (var i = 0; i < cards.length; i++){
-          cards[i].addEventListener("click", function(){ showClass(this.getAttribute("data-goto")); });
-        }
-        $("totalCount").textContent = students.length + " 人";
-        $("totalDays").textContent = "合計上課 " + totalDaysAll() + " 人天";
-        $("statTotal").textContent = students.length;
-        $("statPartial").textContent = partialCount();
-        buildNav();
-      }
 
-      function showClass(cls){
-        currentClass = cls;
-        var list = byClass(cls);
-        var col = CLASS_COLORS[cls];
-        $("classTitle").textContent = cls;
-        $("classBubble").textContent = CLASS_SHORT[cls];
-        $("classBubble").style.color = col;
-        $("classHero").style.background = col;
-        $("classCount").textContent = "錄取 " + list.length + " 人";
-        var days = list.reduce(function(t,s){ return t + s.days; }, 0);
-        $("classDays").textContent = "合計 " + days + " 人天";
-        if (!list.length){
-          $("classListWrap").innerHTML = '<div class="empty-box">這個班級目前尚無錄取名單。</div>';
-        } else {
-          var rows = list.map(function(s){
-            var noteHtml = s.note ? '<span class="note has-note">' + esc(s.note) + '</span>' : '<span class="note empty">—</span>';
-            return '<tr>' +
-              '<td class="c-seat"><span class="seat" style="background:' + col + '">' + s.seat + '</span></td>' +
-              '<td class="c-name"><span class="stu-name">' + esc(s.name) + '</span></td>' +
-              '<td class="c-days"><span class="days-pill2">' + s.days + ' <small>天</small></span></td>' +
-              '<td class="c-note">' + noteHtml + '</td>' +
-              '</tr>';
-          }).join("");
-          $("classListWrap").innerHTML =
-            '<div class="roster-wrap"><table class="roster"><thead><tr>' +
-            '<th style="background:' + col + '">座號</th>' +
-            '<th style="background:' + col + '">姓名</th>' +
-            '<th style="background:' + col + '">上課天數</th>' +
-            '<th style="background:' + col + '">備註</th>' +
-            '</tr></thead><tbody>' + rows + '</tbody></table></div>';
-        }
-        showView("class");
-      }
+        window.renderAdminTable = function() {
+            const filterClass = document.getElementById('admin-filter-class').value;
+            let filtered = [...students];
 
-      $("backHome").addEventListener("click", function(){ showView("home"); });
-      renderHome();
-      showView("home");
+            if (filterClass !== 'ALL') {
+                filtered = filtered.filter(s => s.className === filterClass);
+            }
+
+            filtered.sort((a, b) => {
+                const classDiff = CLASSES.indexOf(a.className) - CLASSES.indexOf(b.className);
+                if (classDiff !== 0) return classDiff;
+                return a.seat - b.seat;
+            });
+
+            const tbody = document.getElementById('admin-student-list');
+            const mobileCards = document.getElementById('admin-student-cards-mobile');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-10 text-center text-stone-400">查無符合條件的學生名單</td>
+                    </tr>
+                `;
+                if (mobileCards) {
+                    mobileCards.innerHTML = `
+                        <div class="py-8 text-center text-stone-400 bg-orange-50/30 rounded-2xl border border-orange-100">
+                            查無符合條件的學生名單
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            // 手機版後台管理卡片
+            if (mobileCards) {
+                mobileCards.innerHTML = filtered.map(stu => `
+                    <div class="bg-orange-50/40 border border-orange-100 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-orange-500 text-white text-xs font-bold">${stu.className}</span>
+                                <span class="text-sm font-semibold text-stone-600">${stu.seat}號</span>
+                                <span class="font-bold text-stone-800 text-base">${escapeHtml(stu.name)}</span>
+                            </div>
+                            <div class="flex items-center gap-2 flex-wrap text-xs text-stone-500">
+                                <span class="px-2 py-0.5 rounded-md bg-amber-100/80 text-amber-800 font-medium">${stu.days} 天</span>
+                                ${stu.note ? `<span class="text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">${escapeHtml(stu.note)}</span>` : ''}
+                            </div>
+                        </div>
+                        <button onclick="openDeleteModal('${stu.id}')" 
+                            class="shrink-0 px-3.5 py-2.5 bg-rose-50 hover:bg-rose-600 active:bg-rose-700 text-rose-600 hover:text-white rounded-xl text-xs font-semibold transition flex items-center gap-1.5 border border-rose-200">
+                            <i class="fa-solid fa-trash-can"></i> 刪除
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            // 平板與電腦版後台表格
+            tbody.innerHTML = filtered.map(stu => `
+                <tr class="hover:bg-orange-50/40 transition">
+                    <td class="py-3.5 px-4 font-semibold text-orange-700">${stu.className}</td>
+                    <td class="py-3.5 px-4 text-center text-stone-600 font-medium">${stu.seat}</td>
+                    <td class="py-3.5 px-4 font-bold text-stone-800 text-lg">${escapeHtml(stu.name)}</td>
+                    <td class="py-3.5 px-4 text-center text-stone-600">${stu.days} 天</td>
+                    <td class="py-3.5 px-4 text-stone-500 text-sm">${stu.note ? escapeHtml(stu.note) : '—'}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="openDeleteModal('${stu.id}')" 
+                            class="px-3.5 py-2 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-xl text-sm font-medium transition flex items-center gap-1.5 mx-auto">
+                            <i class="fa-solid fa-trash-can"></i> 刪除
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        window.openDeleteModal = function(id) {
+            if (isDefaultPassword) {
+                showToast('請先更改預設密碼後再進行名單操作！', 'error');
+                return;
+            }
+            const target = students.find(s => s.id === id);
+            if (!target) return;
+
+            pendingDeleteId = id;
+            document.getElementById('delete-target-info').innerHTML = 
+                `即將刪除 <strong>${target.className} ${target.seat}號 ${escapeHtml(target.name)}</strong> 的錄取資料，此操作無法復原。`;
+            document.getElementById('delete-modal').classList.remove('hidden');
+        };
+
+        window.closeDeleteModal = function() {
+            pendingDeleteId = null;
+            document.getElementById('delete-modal').classList.add('hidden');
+        };
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', async function() {
+            if (!pendingDeleteId) return;
+            const target = students.find(s => s.id === pendingDeleteId);
+            const deleteId = pendingDeleteId;
+
+            if (db) {
+                const user = await ensureAuth();
+                if (user) {
+                    try {
+                        await deleteDoc(doc(db, 'artifacts', envAppId, 'public', 'data', 'students', String(deleteId)));
+                    } catch (err) {
+                        console.error("雲端刪除學生失敗:", err);
+                        showToast('雲端同步刪除失敗，已更新本地畫面', 'error');
+                    }
+                }
+            }
+
+            students = students.filter(s => s.id !== deleteId);
+            syncShareUrl();
+            renderAdminTable();
+            renderHome();
+            closeDeleteModal();
+            showToast(`已刪除 ${target ? target.className + ' ' + target.name : '該筆'} 的錄取資料`, 'info');
+        });
+
+        // ==========================================
+        // 7. 工具函式 (XSS防護與 Toast 提示)
+        // ==========================================
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const styles = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-stone-800 text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info'
+            };
+
+            toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-sm font-medium fade-in max-w-sm`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i> <span>${escapeHtml(message)}</span>`;
+            
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // 啟動應用程式
+        init();
     </script>
-  </body>
+</body>
 </html>
