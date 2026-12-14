@@ -22,7 +22,10 @@
         }
         body {
             font-family: 'Noto Sans TC', 'Inter', sans-serif;
-            background-color: #fffbf5;
+            background-color: #fff5f8;
+            background-image: radial-gradient(#fbcfe8 1.5px, transparent 1.5px), radial-gradient(#fde68a 1.5px, #fff5f8 1.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
             line-height: 1.6;
             overflow-x: hidden;
         }
@@ -40,14 +43,14 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #fef3c7;
+            background: #fce7f3;
         }
         ::-webkit-scrollbar-thumb {
-            background: #fdba74;
-            border-radius: 3px;
+            background: #f472b6;
+            border-radius: 999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #fb923c;
+            background: #ec4899;
         }
         .fade-in {
             animation: fadeIn 0.25s ease-in-out;
@@ -61,20 +64,20 @@
 <body class="text-stone-800 min-h-screen flex flex-col">
 
     <!-- 頂部導覽列 -->
-    <header class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-400 text-white shadow-md sticky top-0 z-30">
+    <header class="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 text-white shadow-md sticky top-0 z-30 border-b-4 border-pink-200/60">
         <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 sm:gap-4">
                 <!-- 標題與校徽圖示 -->
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" onclick="switchTab('home')">
-                        <div class="bg-white/25 p-2 sm:p-2.5 rounded-2xl backdrop-blur-sm shadow-inner shrink-0">
-                            <i class="fa-solid fa-sun text-xl sm:text-2xl text-yellow-100"></i>
+                        <div class="bg-white/30 p-2 sm:p-2.5 rounded-full backdrop-blur-sm shadow-inner shrink-0 border-2 border-white/50">
+                            <i class="fa-solid fa-star text-xl sm:text-2xl text-yellow-200"></i>
                         </div>
                         <div class="min-w-0">
                             <h1 class="text-lg sm:text-2xl md:text-3xl font-bold tracking-wide drop-shadow-sm truncate">五福國小 2027 寒假課照</h1>
                             <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
-                                <p class="text-amber-50 text-xs sm:text-base">錄取名單查詢系統</p>
-                                <span id="cloud-sync-badge" class="text-[11px] sm:text-xs bg-white/20 text-white px-2 py-0.5 rounded-full flex items-center gap-1">
+                                <p class="text-pink-50 text-xs sm:text-base font-medium">錄取名單查詢系統</p>
+                                <span id="cloud-sync-badge" class="text-[11px] sm:text-xs bg-white/25 text-white px-2.5 py-0.5 rounded-full flex items-center gap-1">
                                     <i class="fa-solid fa-cloud text-[10px]"></i> 連線中...
                                 </span>
                             </div>
@@ -95,23 +98,23 @@
         
         <!-- 頁面 1：首頁總覽 (各班總人數表) -->
         <section id="view-home" class="fade-in space-y-5 sm:space-y-6">
-            <div class="bg-white rounded-3xl shadow-sm border border-orange-100 p-4 sm:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-orange-100 pb-4 sm:pb-5 mb-5 sm:mb-6">
+            <div class="bg-white/95 backdrop-blur-sm rounded-[2rem] shadow-md shadow-pink-100/80 border-2 border-pink-100 p-4 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b-2 border-dashed border-pink-100 pb-4 sm:pb-5 mb-5 sm:mb-6">
                     <div>
                         <h2 class="text-lg sm:text-2xl font-bold text-stone-800 flex items-center gap-2">
-                            <i class="fa-solid fa-face-smile-beam text-orange-500"></i>
+                            <i class="fa-solid fa-wand-magic-sparkles text-pink-500"></i>
                             已報名且錄取各班總人數表
                         </h2>
-                        <p class="text-stone-500 text-xs sm:text-sm mt-1">點擊下方班級卡片或上方選單，即可查看該班詳細錄取名單</p>
+                        <p class="text-stone-500 text-xs sm:text-sm mt-1">點擊下方可愛班級卡片或上方選單，即可查看該班詳細錄取名單</p>
                     </div>
-                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-orange-200 rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between sm:justify-start gap-3 shadow-sm">
+                    <div class="bg-gradient-to-r from-pink-50 via-amber-50 to-sky-50 border-2 border-pink-200 rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between sm:justify-start gap-3 shadow-sm">
                         <div class="flex items-center gap-3">
-                            <div class="bg-gradient-to-tr from-orange-500 to-amber-400 text-white w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-bold shadow-sm shrink-0">
+                            <div class="bg-gradient-to-tr from-pink-400 to-amber-300 text-white w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-bold shadow-sm shrink-0">
                                 <i class="fa-solid fa-children text-base sm:text-lg"></i>
                             </div>
-                            <div class="text-xs sm:text-sm text-orange-700 font-semibold">全校錄取總人數</div>
+                            <div class="text-xs sm:text-sm text-pink-700 font-bold">全校錄取總人數</div>
                         </div>
-                        <div class="text-2xl font-bold text-orange-900" id="total-school-count">0 <span class="text-sm font-normal">人</span></div>
+                        <div class="text-2xl font-bold text-pink-600" id="total-school-count">0 <span class="text-sm font-normal">人</span></div>
                     </div>
                 </div>
 
@@ -121,16 +124,16 @@
                 </div>
 
                 <!-- 統計簡表 -->
-                <div class="overflow-x-auto rounded-2xl border border-orange-100">
+                <div class="overflow-x-auto rounded-2xl border-2 border-pink-100">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-orange-50/80 text-orange-900 text-sm sm:text-base border-b border-orange-100">
-                                <th class="py-3 sm:py-4 px-3.5 sm:px-5 font-semibold">班級</th>
-                                <th class="py-3 sm:py-4 px-3.5 sm:px-5 font-semibold text-center">錄取人數</th>
-                                <th class="py-3 sm:py-4 px-3.5 sm:px-5 font-semibold text-right">操作</th>
+                            <tr class="bg-gradient-to-r from-pink-50 to-amber-50 text-pink-900 text-sm sm:text-base border-b-2 border-pink-100">
+                                <th class="py-3 sm:py-4 px-3.5 sm:px-5 font-bold">班級</th>
+                                <th class="py-3 sm:py-4 px-3.5 sm:px-5 font-bold text-center">錄取人數</th>
+                                <th class="py-3 sm:py-4 px-3.5 sm:px-5 font-bold text-right">操作</th>
                             </tr>
                         </thead>
-                        <tbody id="summary-table-body" class="divide-y divide-orange-50 text-sm sm:text-base">
+                        <tbody id="summary-table-body" class="divide-y divide-pink-50 text-sm sm:text-base">
                             <!-- 動態生成表格列 -->
                         </tbody>
                     </table>
@@ -140,20 +143,20 @@
 
         <!-- 頁面 2：各班錄取名單查詢 -->
         <section id="view-class" class="hidden fade-in space-y-5 sm:space-y-6">
-            <div class="bg-white rounded-3xl shadow-sm border border-orange-100 p-4 sm:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-orange-100 pb-4 sm:pb-5 mb-5 sm:mb-6">
+            <div class="bg-white/95 backdrop-blur-sm rounded-[2rem] shadow-md shadow-pink-100/80 border-2 border-pink-100 p-4 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b-2 border-dashed border-pink-100 pb-4 sm:pb-5 mb-5 sm:mb-6">
                     <div class="flex items-center justify-between sm:justify-start gap-3">
                         <div class="flex items-center gap-3">
-                            <span id="class-badge" class="bg-gradient-to-tr from-orange-500 to-amber-400 text-white text-base sm:text-lg font-bold px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl shadow-sm shrink-0">
+                            <span id="class-badge" class="bg-gradient-to-tr from-pink-400 to-amber-300 text-white text-base sm:text-lg font-bold px-4 py-1.5 sm:px-5 sm:py-2 rounded-full shadow-sm shrink-0">
                                 1甲
                             </span>
                             <div>
                                 <h2 class="text-lg sm:text-2xl font-bold text-stone-800">錄取學生名單</h2>
-                                <p class="text-stone-500 text-xs sm:text-sm mt-0.5">本班共錄取 <strong class="text-orange-600" id="class-student-count">0</strong> 位小朋友</p>
+                                <p class="text-stone-500 text-xs sm:text-sm mt-0.5">本班共錄取 <strong class="text-pink-600" id="class-student-count">0</strong> 位小朋友</p>
                             </div>
                         </div>
                     </div>
-                    <button onclick="switchTab('home')" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-orange-50 hover:bg-orange-100 active:bg-orange-200 text-orange-700 rounded-xl text-sm font-medium transition flex items-center gap-2">
+                    <button onclick="switchTab('home')" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-pink-50 hover:bg-pink-100 active:bg-pink-200 text-pink-700 rounded-full text-sm font-bold transition flex items-center gap-2 border border-pink-200">
                         <i class="fa-solid fa-arrow-left"></i> 返回人數總表
                     </button>
                 </div>
@@ -164,17 +167,17 @@
                 </div>
 
                 <!-- 平板/電腦版專用：表格清單 -->
-                <div class="hidden sm:block overflow-x-auto rounded-2xl border border-orange-100">
+                <div class="hidden sm:block overflow-x-auto rounded-2xl border-2 border-pink-100">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-orange-50/80 text-orange-900 text-base border-b border-orange-100">
-                                <th class="py-4 px-5 font-semibold w-28 text-center">座號</th>
-                                <th class="py-4 px-5 font-semibold w-40">學生姓名</th>
-                                <th class="py-4 px-5 font-semibold w-36 text-center">上課天數</th>
-                                <th class="py-4 px-5 font-semibold">備註事項</th>
+                            <tr class="bg-gradient-to-r from-pink-50 to-amber-50 text-pink-900 text-base border-b-2 border-pink-100">
+                                <th class="py-4 px-5 font-bold w-28 text-center">座號</th>
+                                <th class="py-4 px-5 font-bold w-40">學生姓名</th>
+                                <th class="py-4 px-5 font-bold w-36 text-center">上課天數</th>
+                                <th class="py-4 px-5 font-bold">備註事項</th>
                             </tr>
                         </thead>
-                        <tbody id="class-student-list" class="divide-y divide-orange-50 text-base sm:text-lg">
+                        <tbody id="class-student-list" class="divide-y divide-pink-50 text-base sm:text-lg">
                             <!-- 動態生成名單 -->
                         </tbody>
                     </table>
@@ -185,7 +188,7 @@
         <!-- 頁面 3：後台管理 -->
         <section id="view-admin" class="hidden fade-in space-y-5 sm:space-y-6">
             <!-- 強制更改預設密碼警告區塊 -->
-            <div id="force-password-banner" class="hidden bg-rose-50 border-l-4 border-rose-500 p-4 sm:p-5 rounded-r-2xl shadow-sm">
+            <div id="force-password-banner" class="hidden bg-rose-50 border-l-4 border-rose-400 p-4 sm:p-5 rounded-r-2xl shadow-sm">
                 <div class="flex items-start gap-3 sm:gap-4">
                     <div class="text-rose-500 text-xl sm:text-2xl mt-0.5 shrink-0">
                         <i class="fa-solid fa-triangle-exclamation"></i>
@@ -200,43 +203,43 @@
             </div>
 
             <!-- 密碼設定卡片 -->
-            <div id="password-change-card" class="bg-white rounded-3xl shadow-sm border border-orange-100 p-4 sm:p-8">
+            <div id="password-change-card" class="bg-white/95 backdrop-blur-sm rounded-[2rem] shadow-md shadow-pink-100/80 border-2 border-pink-100 p-4 sm:p-8">
                 <h2 class="text-base sm:text-xl font-bold text-stone-800 flex items-center gap-2 mb-4">
-                    <i class="fa-solid fa-key text-orange-500"></i>
+                    <i class="fa-solid fa-key text-pink-500"></i>
                     <span id="pwd-card-title">變更管理員密碼</span>
                 </h2>
                 <form id="change-password-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 items-end">
                     <div>
                         <label class="block text-sm font-medium text-stone-700 mb-1">設定新密碼 <span class="text-rose-500">*</span></label>
                         <input type="password" id="new-password" required minlength="4" placeholder="請輸入新密碼 (至少4碼)"
-                            class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none transition">
+                            class="w-full px-4 py-3 rounded-2xl border-2 border-pink-100 focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none transition">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-stone-700 mb-1">確認新密碼 <span class="text-rose-500">*</span></label>
                         <input type="password" id="confirm-password" required minlength="4" placeholder="請再次輸入新密碼"
-                            class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none transition">
+                            class="w-full px-4 py-3 rounded-2xl border-2 border-pink-100 focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none transition">
                     </div>
                     <div>
-                        <button type="submit" class="w-full py-3 px-5 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-medium rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                        <button type="submit" class="w-full py-3 px-5 bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-check"></i> 儲存並啟用新密碼
                         </button>
                     </div>
                 </form>
 
                 <!-- 跨瀏覽器專用同步連結區塊 -->
-                <div id="cross-browser-share-box" class="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-orange-100">
-                    <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 sm:p-5 space-y-3">
+                <div id="cross-browser-share-box" class="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t-2 border-dashed border-pink-100">
+                    <div class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-3.5 sm:p-5 space-y-3">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <h3 class="text-sm sm:text-base font-bold text-amber-900 flex items-center gap-2">
-                                    <i class="fa-solid fa-share-nodes text-orange-500"></i>
+                                    <i class="fa-solid fa-share-nodes text-pink-500"></i>
                                     跨瀏覽器 / 跨裝置同步通行碼
                                 </h3>
                                 <p class="text-xs sm:text-sm text-amber-800 mt-1">
                                     若使用<strong>不同瀏覽器（如 Edge、Safari、手機或無痕視窗）</strong>開啟時因預覽環境隔離而未自動同步，請點擊複製下方<strong>「同步通行碼」</strong>，並在另一個瀏覽器的登入視窗貼上匯入，新密碼即刻生效！
                                 </p>
                             </div>
-                            <button type="button" onclick="copySyncToken()" class="w-full sm:w-auto shrink-0 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-medium rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                            <button type="button" onclick="copySyncToken()" class="w-full sm:w-auto shrink-0 px-4 py-2.5 bg-amber-400 hover:bg-amber-500 text-amber-950 text-sm font-bold rounded-full shadow-sm transition flex items-center justify-center gap-2">
                                 <i class="fa-regular fa-copy"></i> 複製同步通行碼
                             </button>
                         </div>
@@ -251,13 +254,13 @@
             <!-- 名單管理主功能區 (變更密碼後解鎖) -->
             <div id="admin-management-area" class="space-y-5 sm:space-y-6">
                 <!-- 新增學生表單 -->
-                <div class="bg-white rounded-3xl shadow-sm border border-orange-100 p-4 sm:p-8">
-                    <div class="flex items-center justify-between border-b border-orange-100 pb-4 mb-5">
+                <div class="bg-white/95 backdrop-blur-sm rounded-[2rem] shadow-md shadow-pink-100/80 border-2 border-pink-100 p-4 sm:p-8">
+                    <div class="flex items-center justify-between border-b-2 border-dashed border-pink-100 pb-4 mb-5">
                         <h2 class="text-base sm:text-xl font-bold text-stone-800 flex items-center gap-2">
-                            <i class="fa-solid fa-user-plus text-orange-500"></i>
+                            <i class="fa-solid fa-user-plus text-pink-500"></i>
                             新增錄取學生名單
                         </h2>
-                        <button onclick="logoutAdmin()" class="text-xs sm:text-sm text-stone-500 hover:text-rose-600 font-medium flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-rose-50 transition">
+                        <button onclick="logoutAdmin()" class="text-xs sm:text-sm text-stone-500 hover:text-rose-600 font-bold flex items-center gap-1.5 px-3.5 py-2 rounded-full hover:bg-rose-50 transition">
                             <i class="fa-solid fa-right-from-bracket"></i> 登出後台
                         </button>
                     </div>
@@ -265,7 +268,7 @@
                     <form id="add-student-form" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end">
                         <div>
                             <label class="block text-sm font-medium text-stone-700 mb-1">班級 <span class="text-rose-500">*</span></label>
-                            <select id="add-class" required class="w-full px-3.5 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none bg-white">
+                            <select id="add-class" required class="w-full px-3.5 py-3 rounded-2xl border-2 border-pink-100 focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none bg-white">
                                 <option value="1甲">1甲</option>
                                 <option value="2甲">2甲</option>
                                 <option value="3甲">3甲</option>
@@ -277,25 +280,25 @@
                         <div>
                             <label class="block text-sm font-medium text-stone-700 mb-1">座號 <span class="text-rose-500">*</span></label>
                             <input type="number" id="add-seat" required min="1" max="50" placeholder="例如：1"
-                                class="w-full px-3.5 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none">
+                                class="w-full px-3.5 py-3 rounded-2xl border-2 border-pink-100 focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none">
                         </div>
                         <div class="col-span-2 sm:col-span-1">
                             <label class="block text-sm font-medium text-stone-700 mb-1">學生姓名 <span class="text-rose-500">*</span></label>
                             <input type="text" id="add-name" required placeholder="請輸入姓名"
-                                class="w-full px-3.5 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none">
+                                class="w-full px-3.5 py-3 rounded-2xl border-2 border-pink-100 focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none">
                         </div>
                         <div class="col-span-2 sm:col-span-1">
                             <label class="block text-sm font-medium text-stone-700 mb-1">上課天數 <span class="text-rose-500">*</span></label>
                             <input type="number" id="add-days" required min="1" max="30" value="7"
-                                class="w-full px-3.5 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none">
+                                class="w-full px-3.5 py-3 rounded-2xl border-2 border-pink-100 focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none">
                         </div>
                         <div class="col-span-2 lg:col-span-1">
                             <label class="block text-sm font-medium text-stone-700 mb-1">備註</label>
                             <input type="text" id="add-note" placeholder="選填 (如：只上1/21)"
-                                class="w-full px-3.5 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none">
+                                class="w-full px-3.5 py-3 rounded-2xl border-2 border-pink-100 focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none">
                         </div>
                         <div class="col-span-2 lg:col-span-5 flex justify-end mt-1 sm:mt-2">
-                            <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-medium rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-pink-400 via-rose-400 to-amber-400 hover:from-pink-500 hover:to-amber-500 text-white font-bold rounded-full shadow-sm transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-plus"></i> 加入錄取名單
                             </button>
                         </div>
@@ -303,18 +306,18 @@
                 </div>
 
                 <!-- 現有名單管理與刪除 -->
-                <div class="bg-white rounded-3xl shadow-sm border border-orange-100 p-4 sm:p-8">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-orange-100 pb-4 mb-5">
+                <div class="bg-white/95 backdrop-blur-sm rounded-[2rem] shadow-md shadow-pink-100/80 border-2 border-pink-100 p-4 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b-2 border-dashed border-pink-100 pb-4 mb-5">
                         <div>
                             <h2 class="text-base sm:text-xl font-bold text-stone-800 flex items-center gap-2">
-                                <i class="fa-solid fa-list-check text-orange-500"></i>
+                                <i class="fa-solid fa-list-check text-pink-500"></i>
                                 現有錄取名單管理
                             </h2>
                             <p class="text-stone-500 text-xs sm:text-sm mt-0.5">可依班級篩選並刪除學生資料</p>
                         </div>
                         <div class="flex items-center gap-2">
                             <label class="text-sm font-medium text-stone-600 shrink-0">篩選班級：</label>
-                            <select id="admin-filter-class" onchange="renderAdminTable()" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm focus:ring-2 focus:ring-orange-400 outline-none bg-white">
+                            <select id="admin-filter-class" onchange="renderAdminTable()" class="w-full sm:w-auto px-3.5 py-2.5 rounded-2xl border-2 border-pink-100 text-sm focus:ring-2 focus:ring-pink-300 outline-none bg-white">
                                 <option value="ALL">全部班級</option>
                                 <option value="1甲">1甲</option>
                                 <option value="2甲">2甲</option>
@@ -332,19 +335,19 @@
                     </div>
 
                     <!-- 平板/電腦版專用：後台表格清單 -->
-                    <div class="hidden sm:block overflow-x-auto rounded-2xl border border-orange-100">
+                    <div class="hidden sm:block overflow-x-auto rounded-2xl border-2 border-pink-100">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="bg-orange-50/80 text-orange-900 text-base border-b border-orange-100">
-                                    <th class="py-3.5 px-4 font-semibold w-24">班級</th>
-                                    <th class="py-3.5 px-4 font-semibold w-24 text-center">座號</th>
-                                    <th class="py-3.5 px-4 font-semibold w-36">姓名</th>
-                                    <th class="py-3.5 px-4 font-semibold w-32 text-center">上課天數</th>
-                                    <th class="py-3.5 px-4 font-semibold">備註</th>
-                                    <th class="py-3.5 px-4 font-semibold w-28 text-center">操作</th>
+                                <tr class="bg-gradient-to-r from-pink-50 to-amber-50 text-pink-900 text-base border-b-2 border-pink-100">
+                                    <th class="py-3.5 px-4 font-bold w-24">班級</th>
+                                    <th class="py-3.5 px-4 font-bold w-24 text-center">座號</th>
+                                    <th class="py-3.5 px-4 font-bold w-36">姓名</th>
+                                    <th class="py-3.5 px-4 font-bold w-32 text-center">上課天數</th>
+                                    <th class="py-3.5 px-4 font-bold">備註</th>
+                                    <th class="py-3.5 px-4 font-bold w-28 text-center">操作</th>
                                 </tr>
                             </thead>
-                            <tbody id="admin-student-list" class="divide-y divide-orange-50 text-base">
+                            <tbody id="admin-student-list" class="divide-y divide-pink-50 text-base">
                                 <!-- 動態生成後台名單 -->
                             </tbody>
                         </table>
@@ -355,47 +358,47 @@
     </main>
 
     <!-- 頁尾 -->
-    <footer class="bg-orange-50/60 border-t border-orange-100 py-5 sm:py-6 mt-auto">
-        <div class="max-w-6xl mx-auto px-4 text-center text-stone-500 text-xs sm:text-sm">
+    <footer class="bg-pink-50/80 border-t-2 border-pink-100 py-5 sm:py-6 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-pink-700/80 font-medium text-xs sm:text-sm">
             <p>© 2027 五福國小 學輔處</p>
         </div>
     </footer>
 
     <!-- 密碼驗證登入 Modal -->
     <div id="login-modal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-xl max-w-md w-full p-6 sm:p-8 fade-in border border-orange-100">
+        <div class="bg-white rounded-[2rem] shadow-xl max-w-md w-full p-6 sm:p-8 fade-in border-2 border-pink-200">
             <div class="flex items-center justify-between mb-5">
                 <h3 class="text-xl font-bold text-stone-800 flex items-center gap-2">
-                    <i class="fa-solid fa-lock text-orange-500"></i> 後台管理驗證
+                    <i class="fa-solid fa-lock text-pink-500"></i> 後台管理驗證
                 </h3>
-                <button onclick="closeLoginModal()" class="text-stone-400 hover:text-stone-600 p-1">
+                <button onclick="closeLoginModal()" class="text-stone-400 hover:text-pink-500 p-1">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
             </div>
             <p class="text-stone-600 text-sm mb-2">請輸入管理員密碼以進入後台管理系統。</p>
-            <div id="login-status-hint" class="text-xs text-stone-500 bg-orange-50 border border-orange-100 rounded-xl px-3 py-2 mb-4 flex items-center gap-1.5">
-                <i class="fa-solid fa-circle-info text-orange-500"></i> <span>正在確認雲端密碼狀態...</span>
+            <div id="login-status-hint" class="text-xs text-stone-500 bg-pink-50 border border-pink-100 rounded-2xl px-3 py-2 mb-4 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-info text-pink-500"></i> <span>正在確認雲端密碼狀態...</span>
             </div>
             <form id="login-form" class="space-y-4">
                 <div>
                     <input type="password" id="login-password-input" required placeholder="請輸入管理密碼"
-                        class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none text-base">
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-pink-100 focus:ring-2 focus:ring-pink-300 focus:border-pink-400 outline-none text-base">
                     <p id="login-error-msg" class="text-rose-600 text-sm mt-2 hidden flex items-center gap-1">
                         <i class="fa-solid fa-circle-exclamation"></i> <span>密碼錯誤，請重新輸入！</span>
                     </p>
                 </div>
 
                 <!-- 跨瀏覽器匯入同步碼折疊區 -->
-                <div class="pt-1 border-t border-orange-100">
-                    <button type="button" onclick="toggleImportTokenBox()" class="text-xs text-orange-600 hover:text-orange-800 font-medium flex items-center gap-1">
+                <div class="pt-1 border-t border-pink-100">
+                    <button type="button" onclick="toggleImportTokenBox()" class="text-xs text-pink-600 hover:text-pink-800 font-bold flex items-center gap-1">
                         <i class="fa-solid fa-key"></i> 從其他瀏覽器切換過來？點此貼上「同步通行碼」
                     </button>
-                    <div id="import-token-box" class="hidden mt-2.5 p-3 bg-amber-50/80 border border-amber-200 rounded-xl space-y-2">
+                    <div id="import-token-box" class="hidden mt-2.5 p-3 bg-amber-50/90 border border-amber-200 rounded-2xl space-y-2">
                         <p class="text-[11px] text-amber-800">貼上從原瀏覽器後台複製的同步通行碼，即可同步最新密碼與名單：</p>
                         <div class="flex gap-2">
                             <input type="text" id="import-token-input" placeholder="請貼上 WUFU-... 同步碼"
-                                class="flex-1 px-3 py-1.5 text-xs font-mono bg-white rounded-lg border border-amber-300 focus:outline-none">
-                            <button type="button" onclick="applyImportedToken()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-medium rounded-lg shrink-0">
+                                class="flex-1 px-3 py-1.5 text-xs font-mono bg-white rounded-xl border border-amber-300 focus:outline-none">
+                            <button type="button" onclick="applyImportedToken()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-bold rounded-xl shrink-0">
                                 套用同步
                             </button>
                         </div>
@@ -403,10 +406,10 @@
                 </div>
 
                 <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeLoginModal()" class="flex-1 py-2.5 px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium rounded-xl transition">
+                    <button type="button" onclick="closeLoginModal()" class="flex-1 py-2.5 px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium rounded-full transition">
                         取消
                     </button>
-                    <button type="submit" class="flex-1 py-2.5 px-4 bg-orange-500 hover:bg-orange-600 text-white font-medium rounded-xl shadow-sm transition">
+                    <button type="submit" class="flex-1 py-2.5 px-4 bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold rounded-full shadow-sm transition">
                         確認進入
                     </button>
                 </div>
@@ -416,18 +419,18 @@
 
     <!-- 自訂刪除確認 Modal (取代原生 confirm) -->
     <div id="delete-modal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-xl max-w-sm w-full p-6 fade-in border border-orange-100">
+        <div class="bg-white rounded-[2rem] shadow-xl max-w-sm w-full p-6 fade-in border-2 border-pink-200">
             <div class="text-center">
-                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4 text-xl">
+                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center mx-auto mb-4 text-xl">
                     <i class="fa-solid fa-trash-can"></i>
                 </div>
                 <h3 class="text-lg font-bold text-stone-800 mb-2">確定要刪除此筆名單嗎？</h3>
                 <p id="delete-target-info" class="text-stone-600 text-sm mb-6">即將刪除學生資料，此操作無法復原。</p>
                 <div class="flex gap-3">
-                    <button onclick="closeDeleteModal()" class="flex-1 py-2.5 px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium rounded-xl transition">
+                    <button onclick="closeDeleteModal()" class="flex-1 py-2.5 px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium rounded-full transition">
                         取消
                     </button>
-                    <button id="confirm-delete-btn" class="flex-1 py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white font-medium rounded-xl shadow-sm transition">
+                    <button id="confirm-delete-btn" class="flex-1 py-2.5 px-4 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-full shadow-sm transition">
                         確定刪除
                     </button>
                 </div>
@@ -918,7 +921,7 @@
             const nav = document.getElementById('nav-menu');
             let html = `
                 <button onclick="switchTab('home')" 
-                    class="shrink-0 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-sm sm:text-base font-medium transition flex items-center gap-1.5 ${currentTab === 'home' ? 'bg-white text-orange-600 shadow-sm font-bold' : 'text-white/95 hover:bg-white/20'}">
+                    class="shrink-0 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-sm sm:text-base font-medium transition flex items-center gap-1.5 ${currentTab === 'home' ? 'bg-white text-pink-600 shadow-sm font-bold' : 'text-white/95 hover:bg-white/25'}">
                     <i class="fa-solid fa-house"></i> <span>首頁</span>
                 </button>
             `;
@@ -927,7 +930,7 @@
                 const isActive = currentTab === cls;
                 html += `
                     <button onclick="switchTab('${cls}')" 
-                        class="shrink-0 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-sm sm:text-base font-medium transition ${isActive ? 'bg-white text-orange-600 shadow-sm font-bold' : 'text-white/95 hover:bg-white/20'}">
+                        class="shrink-0 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-sm sm:text-base font-medium transition ${isActive ? 'bg-white text-pink-600 shadow-sm font-bold' : 'text-white/95 hover:bg-white/25'}">
                         ${cls}
                     </button>
                 `;
@@ -936,7 +939,7 @@
             const isAdminActive = currentTab === 'admin';
             html += `
                 <button onclick="handleAdminNavClick()" 
-                    class="shrink-0 ml-0 sm:ml-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-sm sm:text-base font-semibold transition flex items-center gap-1.5 ${isAdminActive ? 'bg-amber-200 text-orange-900 shadow-sm' : 'bg-amber-300/90 hover:bg-amber-200 text-orange-950 shadow-sm'}">
+                    class="shrink-0 ml-0 sm:ml-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-sm sm:text-base font-bold transition flex items-center gap-1.5 ${isAdminActive ? 'bg-yellow-200 text-pink-900 shadow-sm' : 'bg-yellow-300 hover:bg-yellow-200 text-pink-950 shadow-sm'}">
                     <i class="fa-solid fa-gear"></i> <span>後台管理</span>
                 </button>
             `;
@@ -980,12 +983,12 @@
             let tableHtml = '';
 
             const classThemes = [
-                { badge: 'bg-rose-500', softBg: 'bg-rose-50/70', border: 'hover:border-rose-300', text: 'text-rose-600' },
-                { badge: 'bg-orange-500', softBg: 'bg-orange-50/70', border: 'hover:border-orange-300', text: 'text-orange-600' },
-                { badge: 'bg-amber-500', softBg: 'bg-amber-50/70', border: 'hover:border-amber-300', text: 'text-amber-600' },
-                { badge: 'bg-emerald-500', softBg: 'bg-emerald-50/70', border: 'hover:border-emerald-300', text: 'text-emerald-600' },
-                { badge: 'bg-sky-500', softBg: 'bg-sky-50/70', border: 'hover:border-sky-300', text: 'text-sky-600' },
-                { badge: 'bg-violet-500', softBg: 'bg-violet-50/70', border: 'hover:border-violet-300', text: 'text-violet-600' }
+                { badge: 'bg-pink-400', softBg: 'bg-pink-50/90', border: 'border-pink-200 hover:border-pink-400', text: 'text-pink-500', icon: 'fa-heart' },
+                { badge: 'bg-amber-400', softBg: 'bg-amber-50/90', border: 'border-amber-200 hover:border-amber-400', text: 'text-amber-500', icon: 'fa-sun' },
+                { badge: 'bg-teal-400', softBg: 'bg-teal-50/90', border: 'border-teal-200 hover:border-teal-400', text: 'text-teal-500', icon: 'fa-clover' },
+                { badge: 'bg-sky-400', softBg: 'bg-sky-50/90', border: 'border-sky-200 hover:border-sky-400', text: 'text-sky-500', icon: 'fa-cloud' },
+                { badge: 'bg-purple-400', softBg: 'bg-purple-50/90', border: 'border-purple-200 hover:border-purple-400', text: 'text-purple-500', icon: 'fa-star' },
+                { badge: 'bg-rose-400', softBg: 'bg-rose-50/90', border: 'border-rose-200 hover:border-rose-400', text: 'text-rose-500', icon: 'fa-face-smile' }
             ];
 
             CLASSES.forEach((cls, index) => {
@@ -994,30 +997,32 @@
 
                 cardsHtml += `
                     <div onclick="switchTab('${cls}')" 
-                        class="group cursor-pointer rounded-2xl border border-orange-100 ${theme.border} ${theme.softBg} hover:bg-white active:scale-[0.98] p-3.5 sm:p-5 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 flex items-center justify-between gap-2">
+                        class="group cursor-pointer rounded-3xl border-2 ${theme.border} ${theme.softBg} hover:bg-white active:scale-[0.97] p-3.5 sm:p-5 transition-all duration-200 hover:shadow-md hover:-translate-y-1 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl ${theme.badge} text-white font-bold text-base sm:text-lg flex items-center justify-center shadow-sm group-hover:scale-105 transition shrink-0">
+                            <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-full ${theme.badge} text-white font-bold text-base sm:text-lg flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:rotate-3 transition shrink-0">
                                 ${cls}
                             </div>
                             <div class="min-w-0">
-                                <div class="text-xs sm:text-sm text-stone-500 font-medium">錄取人數</div>
+                                <div class="text-xs sm:text-sm text-stone-500 font-medium flex items-center gap-1">
+                                    錄取人數
+                                </div>
                                 <div class="text-xl sm:text-2xl font-bold text-stone-800">${count} <span class="text-xs sm:text-sm font-normal text-stone-500">人</span></div>
                             </div>
                         </div>
                         <div class="text-stone-400 group-hover:${theme.text} group-hover:translate-x-1 transition shrink-0">
-                            <i class="fa-solid fa-chevron-right text-base sm:text-lg"></i>
+                            <i class="fa-solid fa-circle-chevron-right text-lg sm:text-xl"></i>
                         </div>
                     </div>
                 `;
 
                 tableHtml += `
-                    <tr class="hover:bg-orange-50/50 transition">
+                    <tr class="hover:bg-pink-50/60 transition">
                         <td class="py-3.5 sm:py-4 px-3.5 sm:px-5 font-bold text-stone-800 text-sm sm:text-base">
-                            <span class="inline-block w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full ${theme.badge} mr-2 sm:mr-2.5"></span>${cls}
+                            <span class="inline-block w-3 h-3 rounded-full ${theme.badge} mr-2 sm:mr-2.5"></span>${cls}
                         </td>
-                        <td class="py-3.5 sm:py-4 px-3.5 sm:px-5 text-center font-bold text-orange-600 text-base sm:text-lg">${count} 人</td>
+                        <td class="py-3.5 sm:py-4 px-3.5 sm:px-5 text-center font-bold text-pink-600 text-base sm:text-lg">${count} 人</td>
                         <td class="py-3.5 sm:py-4 px-3.5 sm:px-5 text-right">
-                            <button onclick="switchTab('${cls}')" class="text-orange-600 hover:text-orange-800 font-semibold text-sm sm:text-base hover:underline py-1">
+                            <button onclick="switchTab('${cls}')" class="text-pink-600 hover:text-pink-800 font-bold text-sm sm:text-base hover:underline py-1">
                                 查看名單 <i class="fa-solid fa-arrow-right text-xs sm:text-sm ml-1"></i>
                             </button>
                         </td>
@@ -1067,22 +1072,22 @@
             // 手機版卡片清單
             if (mobileCards) {
                 mobileCards.innerHTML = classStudents.map(stu => `
-                    <div class="bg-orange-50/40 border border-orange-100 rounded-2xl p-3.5 flex flex-col gap-2">
+                    <div class="bg-pink-50/50 border-2 border-pink-100 rounded-3xl p-3.5 flex flex-col gap-2">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-3">
-                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-orange-100 text-orange-800 text-sm font-bold shrink-0">
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pink-100 text-pink-700 text-sm font-bold shrink-0">
                                     ${stu.seat}號
                                 </span>
                                 <span class="font-bold text-stone-800 text-lg">${escapeHtml(stu.name)}</span>
                             </div>
-                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${stu.days === 7 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold shrink-0 ${stu.days === 7 ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}">
                                 上課 ${stu.days} 天
                             </span>
                         </div>
                         ${stu.note ? `
-                            <div class="pt-1.5 border-t border-orange-100/80 flex items-start gap-1.5 text-xs">
+                            <div class="pt-1.5 border-t border-pink-100/80 flex items-start gap-1.5 text-xs">
                                 <span class="text-stone-400 shrink-0 mt-0.5">備註：</span>
-                                <span class="text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-lg border border-rose-200 font-medium">${escapeHtml(stu.note)}</span>
+                                <span class="text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200 font-medium">${escapeHtml(stu.note)}</span>
                             </div>
                         ` : ''}
                     </div>
@@ -1091,20 +1096,20 @@
 
             // 平板與電腦版表格清單
             tbody.innerHTML = classStudents.map(stu => `
-                <tr class="hover:bg-orange-50/40 transition">
+                <tr class="hover:bg-pink-50/40 transition">
                     <td class="py-4 px-5 text-center font-medium text-stone-600">
-                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-orange-100 text-orange-800 text-base font-bold">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pink-100 text-pink-700 text-base font-bold">
                             ${stu.seat}
                         </span>
                     </td>
                     <td class="py-4 px-5 font-bold text-stone-800 text-lg">${escapeHtml(stu.name)}</td>
                     <td class="py-4 px-5 text-center">
-                        <span class="inline-block px-3.5 py-1 rounded-full text-sm font-semibold ${stu.days === 7 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">
+                        <span class="inline-block px-3.5 py-1 rounded-full text-sm font-bold ${stu.days === 7 ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}">
                             ${stu.days} 天
                         </span>
                     </td>
                     <td class="py-4 px-5 text-stone-600 text-base">
-                        ${stu.note ? `<span class="text-rose-700 bg-rose-50 px-3 py-1 rounded-lg border border-rose-200 font-medium">${escapeHtml(stu.note)}</span>` : '<span class="text-stone-300">—</span>'}
+                        ${stu.note ? `<span class="text-rose-700 bg-rose-50 px-3 py-1 rounded-full border border-rose-200 font-medium">${escapeHtml(stu.note)}</span>` : '<span class="text-stone-300">—</span>'}
                     </td>
                 </tr>
             `).join('');
@@ -1352,20 +1357,20 @@
             // 手機版後台管理卡片
             if (mobileCards) {
                 mobileCards.innerHTML = filtered.map(stu => `
-                    <div class="bg-orange-50/40 border border-orange-100 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="bg-pink-50/50 border-2 border-pink-100 rounded-3xl p-3.5 flex items-center justify-between gap-3">
                         <div class="min-w-0 space-y-1">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="px-2.5 py-0.5 rounded-lg bg-orange-500 text-white text-xs font-bold">${stu.className}</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-pink-400 text-white text-xs font-bold">${stu.className}</span>
                                 <span class="text-sm font-semibold text-stone-600">${stu.seat}號</span>
                                 <span class="font-bold text-stone-800 text-base">${escapeHtml(stu.name)}</span>
                             </div>
                             <div class="flex items-center gap-2 flex-wrap text-xs text-stone-500">
-                                <span class="px-2 py-0.5 rounded-md bg-amber-100/80 text-amber-800 font-medium">${stu.days} 天</span>
-                                ${stu.note ? `<span class="text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">${escapeHtml(stu.note)}</span>` : ''}
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium">${stu.days} 天</span>
+                                ${stu.note ? `<span class="text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">${escapeHtml(stu.note)}</span>` : ''}
                             </div>
                         </div>
                         <button onclick="openDeleteModal('${stu.id}')" 
-                            class="shrink-0 px-3.5 py-2.5 bg-rose-50 hover:bg-rose-600 active:bg-rose-700 text-rose-600 hover:text-white rounded-xl text-xs font-semibold transition flex items-center gap-1.5 border border-rose-200">
+                            class="shrink-0 px-3.5 py-2 bg-rose-50 hover:bg-rose-500 active:bg-rose-600 text-rose-600 hover:text-white rounded-full text-xs font-bold transition flex items-center gap-1.5 border border-rose-200">
                             <i class="fa-solid fa-trash-can"></i> 刪除
                         </button>
                     </div>
@@ -1374,15 +1379,15 @@
 
             // 平板與電腦版後台表格
             tbody.innerHTML = filtered.map(stu => `
-                <tr class="hover:bg-orange-50/40 transition">
-                    <td class="py-3.5 px-4 font-semibold text-orange-700">${stu.className}</td>
+                <tr class="hover:bg-pink-50/40 transition">
+                    <td class="py-3.5 px-4 font-bold text-pink-600">${stu.className}</td>
                     <td class="py-3.5 px-4 text-center text-stone-600 font-medium">${stu.seat}</td>
                     <td class="py-3.5 px-4 font-bold text-stone-800 text-lg">${escapeHtml(stu.name)}</td>
                     <td class="py-3.5 px-4 text-center text-stone-600">${stu.days} 天</td>
                     <td class="py-3.5 px-4 text-stone-500 text-sm">${stu.note ? escapeHtml(stu.note) : '—'}</td>
                     <td class="py-3.5 px-4 text-center">
                         <button onclick="openDeleteModal('${stu.id}')" 
-                            class="px-3.5 py-2 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-xl text-sm font-medium transition flex items-center gap-1.5 mx-auto">
+                            class="px-3.5 py-2 bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white rounded-full text-sm font-bold transition flex items-center gap-1.5 mx-auto">
                             <i class="fa-solid fa-trash-can"></i> 刪除
                         </button>
                     </td>
